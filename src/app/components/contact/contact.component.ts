@@ -84,8 +84,9 @@ export class ContactComponent implements OnInit {
           }
 
           this.submitSuccess = true;
-          // Trigger Google Ads conversion event (Reemplaza LABEL con la etiqueta de tu conversión de Google Ads)
-          this.analyticsService.trackAdsConversion('AW-7681098145/LABEL');
+          // Trigger Google Ads conversion event & GA4 Lead event
+          this.analyticsService.trackAdsConversion('AW-18114871595/xfPjCOL96eccEKuC7L1D');
+          this.analyticsService.trackEvent('generate_lead', { service: service || 'General Contact' });
           this.contactForm.reset();
           this.isSubmitted = false;
           this.isSending = false;
@@ -104,6 +105,9 @@ export class ContactComponent implements OnInit {
   }
 
   private resolveContactApiUrl(): string {
-    return 'https://redfishelectricsolar.com/api/contact';
+    if (typeof window !== 'undefined' && window.location && window.location.origin) {
+      return `${window.location.origin}/api/contact/`;
+    }
+    return 'https://www.redfishelectricsolar.com/api/contact/';
   }
 }

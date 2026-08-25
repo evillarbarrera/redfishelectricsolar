@@ -13,7 +13,7 @@
     "GET_QUOTE": "Pedir Presupuesto"
   },
   "FOOTER": {
-    "BRAND_DESC": "Impulsamos hogares y empresas con soluciones solares de alto nivel, almacenamiento avanzado en baterías y servicios eléctricos confiables.",
+    "BRAND_DESC": "Distribuidor autorizado Fortress Power especializado en sistemas de almacenamiento de baterías para hogares, almacenamiento de energía comercial e industrial, e instalación de paneles solares en Utah.",
     "SERVICES_TITLE": "Nuestros Servicios",
     "SERVICE_SOLAR": "Instalación de Paneles Solares",
     "SERVICE_OFFGRID": "Sistemas Off-Grid",
@@ -43,8 +43,8 @@
         "SUBTITLE": "Soluciones Off-Grid para energía confiable, estés donde estés."
       }
     },
-    "DISTRIBUTOR_TITLE": "Distribuidor Autorizado de Fortress Power",
-    "DISTRIBUTOR_DESC": "Estamos orgullosos de ser instaladores certificados y distribuidores oficiales de los productos Fortress Power, brindando almacenamiento de energía seguro, confiable y de vanguardia para su hogar y negocio.",
+    "DISTRIBUTOR_TITLE": "Distribuidor Autorizado de Fortress Power — Baterías para Hogares y Comercios",
+    "DISTRIBUTOR_DESC": "Somos instaladores certificados y distribuidores oficiales de Fortress Power, especializados en sistemas de almacenamiento de baterías para hogares, soluciones de energía comercial e industrial, y proyectos solares en Utah.",
     "VIEW_PRODUCTS": "Ver Productos Fortress"
   },
   "PRODUCTS": {
@@ -52,11 +52,11 @@
     "SUBTITLE": "Seguro. Escalable. Creado para la independencia energética.",
     "DISTRIBUTOR_NOTICE_TITLE": "Distribuidor Autorizado Oficial",
     "DISTRIBUTOR_NOTICE_DESC": "Como socios certificados y distribuidores autorizados de Fortress Power, RedFish Electric Solar garantiza productos auténticos, instalación profesional y soporte técnico localizado.",
-    "INTRO": "Fortress Power ofrece una línea completa de soluciones de almacenamiento de energía para aplicaciones residenciales, comerciales e industriales, todas ellas respaldadas por la fiable tecnología de fosfato de hierro y litio (LFP) y asistencia técnica en EE. UU. Desde unidades de baterías compactas hasta sistemas C&I de alto voltaje, encontrará todo lo que necesita para diseñar sistemas de energía fiables y duraderos.",
-    "CAT_RESIDENTIAL_TITLE": "🏠 Soluciones residenciales de almacenamiento de energía",
-    "CAT_RESIDENTIAL_DESC": "Los productos residenciales de Fortress Power están diseñados para proporcionar a los propietarios de viviendas energía limpia y fiable, ya sea para respaldar electrodomésticos críticos, maximizar su inversión solar o vivir completamente aislado de la red. Nuestros sistemas de baterías de 48V e inversores híbridos ofrecen soluciones flexibles y escalables para cada tamaño de hogar y necesidad energética. Con una química segura de fosfato de hierro y litio (LFP), un diseño intuitivo y una integración solar perfecta, Fortress Power hace que la independencia energética sea sencilla, asequible y duradera.",
-    "CAT_COMMERCIAL_TITLE": "🏢 Soluciones de almacenamiento de energía comercial e industrial",
-    "CAT_COMMERCIAL_DESC": "La línea de productos C&I de Fortress Power está diseñada para satisfacer las demandas de las instalaciones con uso intensivo de energía, ayudando a las empresas a reducir los cargos por picos de demanda, mejorar la resiliencia energética y participar en los servicios de red. Con sistemas de baterías escalables de alta capacidad y soluciones de inversores de calidad comercial, nuestra línea C&I lo soporta todo, desde la gestión de la carga de la demanda hasta la energía de reserva y la integración de centrales eléctricas virtuales (VPP). Tanto si está suministrando energía a una escuela, un almacén o una pequeña planta industrial, Fortress Power ofrece un almacenamiento fiable y preparado para el futuro, diseñado para ofrecer rendimiento y eficiencia.",
+    "INTRO": "Fortress Power ofrece una línea completa de sistemas de almacenamiento de baterías para hogares, instalaciones comerciales y aplicaciones industriales, respaldados por tecnología de fosfato de hierro y litio (LFP) y soporte técnico en EE. UU. Desde baterías compactas para el hogar hasta sistemas C&I de alta capacidad, RedFish Electric Solar brinda instalación experta y garantía completa.",
+    "CAT_RESIDENTIAL_TITLE": "🏠 Sistemas de Almacenamiento de Baterías para el Hogar",
+    "CAT_RESIDENTIAL_DESC": "Nuestros productos residenciales están diseñados para propietarios que buscan respaldo total del hogar, mayor autoconsumo solar o independencia energética completa. Los sistemas de baterías LFP de 48V e inversores híbridos de Fortress Power ofrecen almacenamiento limpio y seguro para cualquier tamaño de hogar — con más de 6,000 ciclos de vida útil e integración solar perfecta.",
+    "CAT_COMMERCIAL_TITLE": "🏢 Almacenamiento de Energía Comercial e Industrial (C&I)",
+    "CAT_COMMERCIAL_DESC": "La línea C&I de Fortress Power ofrece almacenamiento de baterías escalable para negocios comerciales, bodegas, escuelas e instalaciones industriales. Reduzca cargos por picos de demanda, fortalezca la resiliencia energética y acceda a incentivos de red mediante integración VPP. Con sistemas de alta capacidad, monitoreo 24/7 y confiabilidad industrial, nuestra solución C&I se adapta desde pequeños negocios hasta grandes operaciones industriales.",
     "CONTACT_SALE": "Contactar para Venta e Instalación",
     "ITEMS": {
       "ENVY_DUO_21": {
@@ -178,8 +178,8 @@
     }
   },
   "SERVICES": {
-    "HERO_TITLE": "Soluciones Energéticas Confiables para su Hogar y Negocio",
-    "HERO_SUBTITLE": "Desde instalaciones solares hasta sistemas de respaldo con baterías, ofrecemos soluciones energéticas llave en mano respaldadas por tecnología Fortress Power y certificaciones líderes en la industria.",
+    "HERO_TITLE": "Baterías de Almacenamiento para Hogares y Negocios — Instaladores Certificados en Utah",
+    "HERO_SUBTITLE": "Desde sistemas de baterías residenciales hasta almacenamiento de energía comercial e industrial (C&I), instalamos soluciones llave en mano con tecnología LFP Fortress Power y profesionales certificados NABCEP.",
     "HERO_CTA": "Solicite una Cotización Gratis",
     "STATS": {
       "PROJECTS": "Proyectos Completados",
@@ -188,11 +188,11 @@
       "CERTIFIED": "Licenciados y Asegurados"
     },
     "SECTION_TITLE": "Nuestros Servicios",
-    "SECTION_SUBTITLE": "Brindamos soluciones energéticas integrales adaptadas a sus necesidades — ya sea un propietario que busca energía de respaldo o una empresa que desea reducir costos operativos.",
+    "SECTION_SUBTITLE": "Ofrecemos soluciones energéticas integrales adaptadas a sus necesidades — desde baterías residenciales y paneles solares hasta almacenamiento de energía comercial e industrial (C&I) con gestión de picos de demanda.",
     "ITEMS": {
       "BATTERY": {
-        "TITLE": "Respaldo con Baterías y Energía de Emergencia",
-        "DESC": "Mantenga su hogar funcionando durante tormentas, apagones y fallas de la red. Nuestros sistemas de baterías Fortress Power — incluyendo el eForce 9.6kWh y eBoost 16kWh — brindan respaldo confiable para luces, refrigeradores, dispositivos médicos y más. Nunca más se quede a oscuras.",
+        "TITLE": "Almacenamiento de Baterías para el Hogar y Energía de Respaldo",
+        "DESC": "Proteja su hogar con un sistema de almacenamiento de baterías de fosfato de hierro y litio (LFP). Nuestras baterías Fortress Power — incluyendo el eForce 9.6kWh y eBoost 16kWh — brindan respaldo confiable para toda la vivienda: luces, refrigeradores, dispositivos médicos y cargas críticas. Nunca más se quede sin energía.",
         "FEATURES": {
           "F1": "Respaldo total del hogar o cargas críticas",
           "F2": "Integración con interruptor de transferencia automático",
@@ -241,8 +241,8 @@
         }
       },
       "COMMERCIAL": {
-        "TITLE": "Soluciones Comerciales e Industriales",
-        "DESC": "Reduzca cargos por demanda, mejore la resiliencia energética y participe en servicios de red. Nuestros sistemas de grado comercial Fortress Power manejan todo, desde la gestión de cargos por demanda hasta la energía de respaldo y la integración de centrales eléctricas virtuales (VPP).",
+        "TITLE": "Almacenamiento de Energía Comercial e Industrial (C&I)",
+        "DESC": "Reduzca cargos por demanda, mejore la resiliencia energética y acceda a incentivos de red. Nuestros sistemas Fortress Power para negocios comerciales e instalaciones industriales son ideales para bodegas, escuelas, fábricas y comercios — con capacidad escalable, integración VPP y monitoreo 24/7.",
         "FEATURES": {
           "F1": "Reducción de cargos por demanda hasta un 40%",
           "F2": "Listos para VPP y programas de incentivos",
@@ -251,8 +251,8 @@
         }
       }
     },
-    "WHY_TITLE": "¿Por Qué Elegir RedFish Electric Solar?",
-    "WHY_SUBTITLE": "Combinamos experiencia certificada con tecnología Fortress Power para ofrecer soluciones energéticas duraderas.",
+    "WHY_TITLE": "¿Por Qué Elegir RedFish Electric Solar para su Sistema de Baterías?",
+    "WHY_SUBTITLE": "Combinamos experiencia certificada NABCEP con tecnología LFP Fortress Power para entregar sistemas de baterías residenciales, soluciones comerciales e instalaciones solares con más de 20 años de vida útil.",
     "WHY_ITEMS": {
       "OFFGRID": {
         "TITLE": "Sistemas Off-Grid para Tu Independencia Energética",
@@ -275,8 +275,8 @@
         "DESC": "No somos una corporación sin rostro. Brindamos soporte personalizado y local antes, durante y después de cada proyecto."
       }
     },
-    "CTA_TITLE": "¿Listo para Potenciar su Futuro?",
-    "CTA_SUBTITLE": "Obtenga una consulta gratuita y una evaluación energética personalizada. Permítanos diseñar la solución perfecta para su hogar o negocio.",
+    "CTA_TITLE": "¿Listo para Instalar su Sistema de Almacenamiento de Baterías?",
+    "CTA_SUBTITLE": "Obtenga una consulta gratuita y evaluación energética personalizada. Ya sea que necesite baterías para su hogar o un sistema de almacenamiento comercial e industrial a gran escala, lo diseñamos e instalamos con permisos y garantía completa.",
     "CTA_QUOTE": "Solicitar Cotización Gratis",
     "CTA_PRODUCTS": "Explorar Productos",
     "LEARN_MORE": "Más Información",
@@ -342,6 +342,20 @@
     "CTA_TITLE": "¿No estás seguro de qué kit es el adecuado para ti?",
     "CTA_DESC": "Nuestros consultores energéticos pueden ayudarte a dimensionar el sistema perfecto para tu hogar basándose en tu factura de servicios y metas.",
     "CTA_BTN": "Obtén una Consulta Gratuita"
+  },
+  "THANKYOU": {
+    "TITLE": "¡Gracias — Recibimos tu Solicitud!",
+    "SUBTITLE_CONTACT": "Tu mensaje fue recibido. Un especialista en energía de RedFish Electric Solar se pondrá en contacto contigo dentro de 1 día hábil para hablar sobre tu proyecto.",
+    "SUBTITLE_QUOTE": "Tu solicitud de cotización fue enviada por WhatsApp. Nuestro equipo revisará tu lista de equipos y te contactará pronto con precios y detalles de instalación.",
+    "NEXT_TITLE": "¿Qué sigue ahora?",
+    "STEP1": "Recibirás un correo de confirmación con el resumen de tu solicitud.",
+    "STEP2": "Un especialista certificado te llamará para agendar una evaluación gratuita en sitio.",
+    "STEP3": "Diseñaremos una solución de baterías o energía solar personalizada para tu hogar o negocio.",
+    "CTA_PRODUCTS": "Ver Productos",
+    "CTA_HOME": "Volver al Inicio",
+    "REDIRECT_PREFIX": "Redirigiendo al inicio en",
+    "REDIRECT_SUFFIX": "",
+    "REDIRECT_CANCEL": "Cancelar"
   },
   "ABOUT": {
     "HERO_BADGE": "Sobre RedFish Electric Solar",

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://www.redfishelectricsolar.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.redfishelectricsolar.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.redfishelectricsolar.com/?lang=es"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://www.redfishelectricsolar.com/products</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.redfishelectricsolar.com/products?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.redfishelectricsolar.com/products?lang=es"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.redfishelectricsolar.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.redfishelectricsolar.com/about?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.redfishelectricsolar.com/about?lang=es"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.redfishelectricsolar.com/diy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.redfishelectricsolar.com/diy?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.redfishelectricsolar.com/diy?lang=es"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.redfishelectricsolar.com/case-studies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.redfishelectricsolar.com/case-studies?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.redfishelectricsolar.com/case-studies?lang=es"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.redfishelectricsolar.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.redfishelectricsolar.com/contact?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.redfishelectricsolar.com/contact?lang=es"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Thank-you page: excluded from indexing via noindex in meta, not listed for crawling -->
+
+</urlset>

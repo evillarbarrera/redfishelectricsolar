@@ -13,7 +13,7 @@
     "GET_QUOTE": "Request A Quote"
   },
   "FOOTER": {
-    "BRAND_DESC": "Empowering homes and businesses with top-tier solar solutions, advanced battery storage, and reliable electrical services.",
+    "BRAND_DESC": "Authorized Fortress Power distributor specializing in home battery storage systems, commercial & industrial energy storage, and solar panel installation in Utah.",
     "SERVICES_TITLE": "Our Services",
     "SERVICE_SOLAR": "Solar Panel Installation",
     "SERVICE_OFFGRID": "Off-Grid Systems",
@@ -43,8 +43,8 @@
         "SUBTITLE": "Off-grid solutions for reliable power, wherever you are."
       }
     },
-    "DISTRIBUTOR_TITLE": "Authorized Fortress Power Distributor",
-    "DISTRIBUTOR_DESC": "We are proud to be certified installers and official distributors of Fortress Power products, delivering safe, reliable, and cutting-edge energy storage for your home and business.",
+    "DISTRIBUTOR_TITLE": "Authorized Fortress Power Distributor — Home & Commercial Battery Storage",
+    "DISTRIBUTOR_DESC": "We are certified installers and official distributors of Fortress Power products, delivering safe and reliable home battery storage systems, commercial energy storage, and industrial-grade ESS solutions for homes and businesses across Utah.",
     "VIEW_PRODUCTS": "View Fortress Products"
   },
   "PRODUCTS": {
@@ -52,11 +52,11 @@
     "SUBTITLE": "Safe. Scalable. Built for energy independence.",
     "DISTRIBUTOR_NOTICE_TITLE": "Official Authorized Distributor",
     "DISTRIBUTOR_NOTICE_DESC": "As a certified partner and authorized distributor of Fortress Power, RedFish Electric Solar guarantees authentic products, professional installation, and localized technical support.",
-    "INTRO": "Fortress Power offers a complete line of energy storage solutions for residential, commercial, and industrial applications, all backed by reliable Lithium Iron Phosphate (LFP) technology and US-based tech support. From compact battery units to high-voltage C&I systems, you will find everything you need to design reliable and long-lasting energy systems.",
-    "CAT_RESIDENTIAL_TITLE": "🏠 Residential Energy Storage Solutions",
-    "CAT_RESIDENTIAL_DESC": "Fortress Power residential products are designed to provide homeowners with clean, reliable energy, whether to back up critical appliances, maximize their solar investment, or live completely off-grid. Our 48V battery systems and hybrid inverters offer flexible and scalable solutions for every home size and energy need. With a safe LFP chemistry, intuitive design, and seamless solar integration, Fortress Power makes energy independence simple, affordable, and durable.",
-    "CAT_COMMERCIAL_TITLE": "🏢 Commercial and Industrial Energy Storage Solutions",
-    "CAT_COMMERCIAL_DESC": "The Fortress Power C&I product line is designed to meet the demands of energy-intensive facilities, helping businesses reduce peak demand charges, improve energy resilience, and participate in grid services. With scalable high-capacity battery systems and commercial-grade inverter solutions, our C&I line handles everything from demand charge management to backup power and Virtual Power Plant (VPP) integration.",
+    "INTRO": "Fortress Power offers a complete line of battery storage systems for residential homes, commercial facilities, and industrial applications — all backed by Lithium Iron Phosphate (LFP) technology and US-based tech support. From compact home battery units to high-capacity C&I energy storage systems, RedFish Electric Solar provides expert installation and full warranty support.",
+    "CAT_RESIDENTIAL_TITLE": "🏠 Residential Home Battery Storage Systems",
+    "CAT_RESIDENTIAL_DESC": "Our residential battery storage products are designed for homeowners who want reliable whole-home backup power, greater solar self-consumption, or complete energy independence. Fortress Power's 48V LFP battery systems and hybrid inverters deliver clean, safe energy storage for every home size — from a single-room backup to a fully off-grid property. With 6,000+ cycle life and seamless solar integration, these are the most cost-effective home battery storage systems available.",
+    "CAT_COMMERCIAL_TITLE": "🏢 Commercial & Industrial Battery Storage Systems (C&I)",
+    "CAT_COMMERCIAL_DESC": "The Fortress Power C&I line delivers scalable battery storage for businesses, warehouses, schools, and industrial facilities. Cut peak demand charges, strengthen energy resilience, and qualify for utility incentives through VPP (Virtual Power Plant) integration. Whether you manage a small commercial property or a large industrial operation, our high-capacity energy storage systems provide the power and flexibility your operation demands — with 24/7 monitoring and commercial-grade reliability.",
     "CONTACT_SALE": "Contact for Sale & Installation",
     "ITEMS": {
       "ENVY_DUO_21": {
@@ -178,8 +178,8 @@
     }
   },
   "SERVICES": {
-    "HERO_TITLE": "Reliable Energy Solutions for Your Home & Business",
-    "HERO_SUBTITLE": "From solar installations to battery backup systems, we deliver turn-key energy solutions backed by Fortress Power technology and industry-leading certifications.",
+    "HERO_TITLE": "Home Battery Storage & Commercial Energy Systems — Utah's Trusted Installer",
+    "HERO_SUBTITLE": "From residential battery backup to commercial and industrial energy storage (C&I), we deliver turn-key solutions using Fortress Power LFP technology, installed by NABCEP-certified professionals.",
     "HERO_CTA": "Request A Free Quote",
     "STATS": {
       "PROJECTS": "Projects Completed",
@@ -188,11 +188,11 @@
       "CERTIFIED": "Licensed & Insured"
     },
     "SECTION_TITLE": "Our Services",
-    "SECTION_SUBTITLE": "We provide comprehensive energy solutions tailored to your needs — whether you're a homeowner looking for backup power or a business seeking to reduce operating costs.",
+    "SECTION_SUBTITLE": "We provide comprehensive energy solutions tailored to your needs — from home battery storage and solar installation to commercial peak shaving and industrial energy storage (C&I).",
     "ITEMS": {
       "BATTERY": {
-        "TITLE": "Battery Backup & Emergency Power",
-        "DESC": "Keep your home running during storms, outages, and grid failures. Our Fortress Power battery systems — including the eForce 9.6kWh and eBoost 16kWh — provide reliable backup for lights, refrigerators, medical devices, and more. Never be left in the dark again.",
+        "TITLE": "Home Battery Storage & Emergency Backup Power",
+        "DESC": "Protect your home with a lithium iron phosphate (LFP) battery storage system. Our Fortress Power home batteries — including the eForce 9.6kWh and eBoost 16kWh — deliver reliable whole-home backup for lights, refrigerators, medical devices, and critical loads. Never lose power again.",
         "FEATURES": {
           "F1": "Whole-home or critical-load backup",
           "F2": "Automatic transfer switch integration",
@@ -241,8 +241,8 @@
         }
       },
       "COMMERCIAL": {
-        "TITLE": "Commercial & Industrial Solutions",
-        "DESC": "Reduce demand charges, improve energy resilience, and participate in grid services. Our commercial-grade Fortress Power systems handle everything from demand charge management to backup power and Virtual Power Plant (VPP) integration.",
+        "TITLE": "Commercial & Industrial Battery Storage Systems",
+        "DESC": "Reduce peak demand charges, improve energy resilience, and unlock grid incentives. Our commercial and industrial (C&I) Fortress Power energy storage systems are ideal for warehouses, schools, factories, and retail — with scalable capacity, VPP integration, and 24/7 monitoring.",
         "FEATURES": {
           "F1": "Demand charge reduction up to 40%",
           "F2": "VPP-ready for utility incentive programs",
@@ -251,8 +251,8 @@
         }
       }
     },
-    "WHY_TITLE": "Why Choose RedFish Electric Solar?",
-    "WHY_SUBTITLE": "We combine certified expertise with Fortress Power technology to deliver energy solutions that last.",
+    "WHY_TITLE": "Why Choose RedFish Electric Solar for Battery Storage?",
+    "WHY_SUBTITLE": "We combine NABCEP-certified expertise with Fortress Power LFP technology to deliver home battery storage, commercial energy systems, and solar installations that last 20+ years.",
     "WHY_ITEMS": {
       "OFFGRID": {
         "TITLE": "Off-Grid Systems for Energy Independence",
@@ -275,8 +275,8 @@
         "DESC": "We're not a faceless corporation. We provide personalized, local support before, during, and after every project."
       }
     },
-    "CTA_TITLE": "Ready to Power Your Future?",
-    "CTA_SUBTITLE": "Get a free consultation and personalized energy assessment. Let us design the perfect solution for your home or business.",
+    "CTA_TITLE": "Ready to Install Your Battery Storage System?",
+    "CTA_SUBTITLE": "Get a free consultation and personalized energy assessment. Whether you need a home battery backup or a large-scale commercial energy storage system, we design and install it — fully permitted and warranted.",
     "CTA_QUOTE": "Request a Free Quote",
     "CTA_PRODUCTS": "Explore Products",
     "LEARN_MORE": "Learn More",
@@ -342,6 +342,20 @@
     "CTA_TITLE": "Not sure which kit is right for you?",
     "CTA_DESC": "Our energy consultants can help you size the perfect system for your home based on your utility bill and goals.",
     "CTA_BTN": "Get a Free Consultation"
+  },
+  "THANKYOU": {
+    "TITLE": "Thank You — We've Got Your Request!",
+    "SUBTITLE_CONTACT": "Your message has been received. A RedFish Electric Solar energy specialist will contact you within 1 business day to discuss your project.",
+    "SUBTITLE_QUOTE": "Your quote request was sent via WhatsApp. Our team will review your equipment list and reach out shortly with pricing and installation details.",
+    "NEXT_TITLE": "What happens next",
+    "STEP1": "You'll receive a confirmation email with a summary of your request.",
+    "STEP2": "One of our certified energy specialists will call you to schedule a free site assessment.",
+    "STEP3": "We'll design a custom battery storage or solar solution tailored to your home or business.",
+    "CTA_PRODUCTS": "Browse Products",
+    "CTA_HOME": "Back to Home",
+    "REDIRECT_PREFIX": "Redirecting to home in",
+    "REDIRECT_SUFFIX": "",
+    "REDIRECT_CANCEL": "Cancel"
   },
   "ABOUT": {
     "HERO_BADGE": "About RedFish Electric Solar",

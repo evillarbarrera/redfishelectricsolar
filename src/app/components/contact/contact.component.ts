@@ -1,0 +1,109 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { AnalyticsService } from '../../services/analytics.service';
+
+@Component({
+  selector: 'app-contact',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, TranslateModule],
+  templateUrl: './contact.component.html',
+  styleUrl: './contact.component.scss'
+})
+export class ContactComponent implements OnInit {
+  private readonly contactApiUrl = this.resolveContactApiUrl();
+  contactForm: FormGroup;
+  isSubmitted = false;
+  isSending = false;
+  submitSuccess = false;
+  submitError = '';
+
+  constructor(
+    private fb: FormBuilder,
+    private route: ActivatedRoute,
+    private router: Router,
+    private http: HttpClient,
+    private analyticsService: AnalyticsService
+  ) {
+    this.contactForm = this.fb.group({
+      name: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      phone: ['', Validators.required],
+      service: [''],
+      message: ['', Validators.required]
+    });
+  }
+
+  ngOnInit() {
+    this.route.queryParams.subscribe(params => {
+      const serviceQuery = params['service'];
+      const kitQuery = params['kit'];
+      
+      if (serviceQuery) {
+        this.contactForm.patchValue({ service: serviceQuery });
+      }
+      
+      if (kitQuery) {
+        this.contactForm.patchValue({ 
+          message: `I am interested in the ${kitQuery} DIY kit. Please provide more information.` 
+        });
+      }
+    });
+  }
+
+  onSubmit() {
+    this.isSubmitted = true;
+    this.submitError = '';
+    this.submitSuccess = false;
+
+    if (this.contactForm.valid) {
+      const { name, email, phone, service, message } = this.contactForm.value;
+      this.isSending = true;
+      const fields = {
+        name: name ?? '',
+        email: email ?? '',
+        phone: phone ?? '',
+        service: service ?? '',
+        message: message ?? ''
+      };
+      const body = new URLSearchParams(fields).toString();
+
+      this.http.post<{ ok: boolean; error?: string }>(this.contactApiUrl, body, {
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+        }
+      }).subscribe({
+        next: (response) => {
+          if (!response?.ok) {
+            this.submitError = response?.error || 'Unable to send your message right now. Please try again.';
+            this.isSending = false;
+            return;
+          }
+
+          this.submitSuccess = true;
+          // Trigger Google Ads conversion event (Reemplaza LABEL con la etiqueta de tu conversión de Google Ads)
+          this.analyticsService.trackAdsConversion('AW-7681098145/LABEL');
+          this.contactForm.reset();
+          this.isSubmitted = false;
+          this.isSending = false;
+          this.router.navigate(['/thank-you'], { queryParams: { source: 'contact' } });
+        },
+        error: (err) => {
+          if (err?.status === 0 || err?.status === 404) {
+            this.submitError = 'Contact API server is not running. Please start the backend server with "npm run start:api" or "npm run start:full" and try again.';
+          } else {
+            this.submitError = err?.error?.error || 'Unable to send your message right now. Please try again.';
+          }
+          this.isSending = false;
+        }
+      });
+    }
+  }
+
+  private resolveContactApiUrl(): string {
+    return 'https://redfishelectricsolar.com/api/contact';
+  }
+}

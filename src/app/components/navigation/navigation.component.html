@@ -1,0 +1,41 @@
+<nav class="navbar" [ngClass]="{'scrolled': isScrolled}">
+  <div class="container navbar-inner">
+    <div class="nav-left">
+      <a routerLink="/" class="brand" (click)="closeMenu()">
+        <img src="assets/img/logo.png" alt="RedFish Electric Solar Logo">
+        <span class="brand-text">REDFISH</span>
+      </a>
+    </div>
+
+    <ul class="nav-links nav-center" [ngClass]="{'open': isMenuOpen}">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">{{ 'NAV.HOME' | translate }}</a></li>
+      <li><a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">{{ 'NAV.ABOUT' | translate }}</a></li>
+      <li><a routerLink="/products" routerLinkActive="active" (click)="closeMenu()">{{ 'NAV.PRODUCTS' | translate }}</a></li>
+      <li><a routerLink="/diy" routerLinkActive="active" (click)="closeMenu()">{{ 'NAV.DIY' | translate }}</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">{{ 'NAV.CONTACT' | translate }}</a></li>
+      
+      <!-- Duplicate for mobile menu only -->
+      <li class="mobile-only mobile-lang">
+        <button [ngClass]="{'active': translate.currentLang === 'en'}" (click)="switchLang('en')">EN</button>
+        <span class="divider">|</span>
+        <button [ngClass]="{'active': translate.currentLang === 'es'}" (click)="switchLang('es')">ES</button>
+      </li>
+      <li class="mobile-only"><a routerLink="/contact" class="btn btn-primary" (click)="closeMenu()">{{ 'NAV.GET_QUOTE' | translate }}</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="lang-switcher desktop-only">
+        <button [ngClass]="{'active': translate.currentLang === 'en'}" (click)="switchLang('en')">EN</button>
+        <span class="divider">|</span>
+        <button [ngClass]="{'active': translate.currentLang === 'es'}" (click)="switchLang('es')">ES</button>
+      </div>
+      <a routerLink="/contact" class="btn btn-primary desktop-only" (click)="closeMenu()">{{ 'NAV.GET_QUOTE' | translate }}</a>
+      
+      <div class="menu-toggle" (click)="toggleMenu()">
+        <span class="bar" [ngClass]="{'open': isMenuOpen}"></span>
+        <span class="bar" [ngClass]="{'open': isMenuOpen}"></span>
+        <span class="bar" [ngClass]="{'open': isMenuOpen}"></span>
+      </div>
+    </div>
+  </div>
+</nav>

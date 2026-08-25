@@ -1,0 +1,62 @@
+<section class="thankyou-page">
+  <div class="thankyou-card">
+
+    <!-- Icon -->
+    <div class="icon-circle">
+      <i class="fas fa-check-circle"></i>
+    </div>
+
+    <!-- Heading -->
+    <h1>{{ 'THANKYOU.TITLE' | translate }}</h1>
+
+    <!-- Subtext depends on source -->
+    @if (source === 'quote') {
+      <p class="lead">{{ 'THANKYOU.SUBTITLE_QUOTE' | translate }}</p>
+    } @else {
+      <p class="lead">{{ 'THANKYOU.SUBTITLE_CONTACT' | translate }}</p>
+    }
+
+    <!-- What happens next -->
+    <div class="next-steps">
+      <h2>{{ 'THANKYOU.NEXT_TITLE' | translate }}</h2>
+      <ol>
+        <li>
+          <i class="fas fa-envelope"></i>
+          <span>{{ 'THANKYOU.STEP1' | translate }}</span>
+        </li>
+        <li>
+          <i class="fas fa-phone-alt"></i>
+          <span>{{ 'THANKYOU.STEP2' | translate }}</span>
+        </li>
+        <li>
+          <i class="fas fa-solar-panel"></i>
+          <span>{{ 'THANKYOU.STEP3' | translate }}</span>
+        </li>
+      </ol>
+    </div>
+
+    <!-- CTAs -->
+    <div class="cta-group">
+      <a routerLink="/products" class="btn btn-primary" (click)="cancelRedirect()">
+        <i class="fas fa-battery-full"></i>
+        {{ 'THANKYOU.CTA_PRODUCTS' | translate }}
+      </a>
+      <a routerLink="/" class="btn btn-outline" (click)="cancelRedirect()">
+        <i class="fas fa-home"></i>
+        {{ 'THANKYOU.CTA_HOME' | translate }}
+      </a>
+    </div>
+
+    <!-- Auto-redirect notice -->
+    @if (countdown > 0) {
+      <p class="redirect-notice">
+        {{ 'THANKYOU.REDIRECT_PREFIX' | translate }}
+        <strong>{{ countdown }}s</strong>
+        {{ 'THANKYOU.REDIRECT_SUFFIX' | translate }}
+        &nbsp;·&nbsp;
+        <button class="link-btn" (click)="cancelRedirect()">{{ 'THANKYOU.REDIRECT_CANCEL' | translate }}</button>
+      </p>
+    }
+
+  </div>
+</section>

@@ -1,0 +1,116 @@
+<!-- Products Hero Section -->
+<section class="products-hero text-center py-5">
+  <div class="container">
+    <h1>{{ 'PRODUCTS.TITLE' | translate }}</h1>
+    <p class="lead text-muted">{{ 'PRODUCTS.SUBTITLE' | translate }}</p>
+  </div>
+</section>
+
+<!-- Main Products E-Commerce Section -->
+<section class="products-catalog py-5">
+  <div class="container">
+    
+    <!-- Category Filters -->
+    <div class="filters-container text-center mb-5">
+      <div class="filter-group">
+        @for (cat of categories; track cat.id) {
+          <button class="btn filter-btn" 
+                  [class.active]="activeCategory === cat.id"
+                  (click)="setCategory(cat.id)">
+            {{ cat.labelKey | translate }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid">
+      @for (product of filteredProducts; track product.id) {
+        <div class="product-card">
+          <div class="product-image-wrap">
+            <img [src]="product.image" [alt]="(product.nameKey | translate)" loading="lazy">
+          </div>
+          <div class="product-content">
+            <h3 class="product-title">{{ product.nameKey | translate }}</h3>
+            <p class="product-desc">{{ product.descriptionKey | translate }}</p>
+            <button class="btn btn-primary add-to-quote-btn" (click)="addToQuote(product)">
+              <i class="fas fa-plus"></i> {{ 'PRODUCTS.CATALOG.ACTIONS.ADD_TO_QUOTE' | translate }}
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (filteredProducts.length === 0) {
+      <div class="no-products text-center py-5">
+        <p>{{ 'PRODUCTS.CATALOG.EMPTY' | translate }}</p>
+      </div>
+    }
+
+  </div>
+</section>
+
+<!-- Floating Cart Button -->
+<button class="floating-cart-btn" (click)="openCart()" [class.has-items]="totalItems > 0">
+  <div class="cart-icon-wrapper">
+    <i class="fas fa-shopping-cart"></i>
+    @if (totalItems > 0) {
+      <span class="cart-badge">{{ totalItems }}</span>
+    }
+  </div>
+</button>
+
+<!-- Quote Cart Modal -->
+<div class="cart-modal-overlay" [class.open]="isCartModalOpen" (click)="closeCart()">
+  <div class="cart-modal-content" (click)="$event.stopPropagation()">
+    
+    <button class="close-btn" (click)="closeCart()">&times;</button>
+    
+    <h2 class="modal-title">{{ 'PRODUCTS.CATALOG.QUOTE.TITLE' | translate }}</h2>
+    
+    <div class="cart-items-container">
+      @if ((cartItems$ | async)?.length === 0) {
+        <div class="empty-cart text-center py-4">
+          <i class="fas fa-box-open mb-3" style="font-size: 3rem; color: #cbd5e1;"></i>
+          <p>{{ 'PRODUCTS.CATALOG.QUOTE.EMPTY' | translate }}</p>
+        </div>
+      } @else {
+        <ul class="cart-items-list">
+          @for (item of (cartItems$ | async); track item.id) {
+            <li class="cart-item">
+              <img [src]="item.image" [alt]="item.name" class="cart-item-img">
+              <div class="cart-item-details">
+                <h4>{{ item.name }}</h4>
+                <div class="quantity-controls">
+                  <button (click)="updateQuantity(item.id, item.quantity, -1)">-</button>
+                  <span>{{ item.quantity }}</span>
+                  <button (click)="updateQuantity(item.id, item.quantity, 1)">+</button>
+                </div>
+              </div>
+              <button class="remove-btn" (click)="removeItem(item.id)"><i class="fas fa-trash"></i></button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    @if ((cartItems$ | async)?.length !== 0) {
+      <div class="checkout-form">
+        <h4 class="mb-3">{{ 'PRODUCTS.CATALOG.QUOTE.CONTACT_TITLE' | translate }}</h4>
+        <div class="form-group mb-3">
+          <input type="text" class="form-control" [placeholder]="'PRODUCTS.CATALOG.QUOTE.NAME_PLACEHOLDER' | translate" #nameInput>
+        </div>
+        <div class="form-group mb-3">
+          <input type="tel" class="form-control" [placeholder]="'PRODUCTS.CATALOG.QUOTE.PHONE_PLACEHOLDER' | translate" #phoneInput>
+        </div>
+        <div class="form-group mb-4">
+          <input type="email" class="form-control" [placeholder]="'PRODUCTS.CATALOG.QUOTE.EMAIL_PLACEHOLDER' | translate" #emailInput>
+        </div>
+        <button class="btn btn-primary submit-quote-btn w-100" 
+                (click)="submitQuote(nameInput.value, phoneInput.value, emailInput.value)">
+          <i class="fab fa-whatsapp"></i> {{ 'PRODUCTS.CATALOG.QUOTE.WHATSAPP_CTA' | translate }}
+        </button>
+      </div>
+    }
+  </div>
+</div>

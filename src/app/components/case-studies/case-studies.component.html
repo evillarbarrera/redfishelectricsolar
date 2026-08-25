@@ -1,0 +1,152 @@
+<div class="case-studies-page">
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="container text-center">
+      <h1>Share Your Fortress Power Installation</h1>
+      <p class="hero-subtitle">Submit the details and photos of your Fortress Power installation for a chance to be featured and receive a $250 Visa e-gift card for your hard work.</p>
+    </div>
+  </section>
+
+  <!-- Intro Section -->
+  <section class="intro-section">
+    <div class="container text-center">
+      <div class="intro-card glass-panel">
+        <p>We want to highlight the amazing work done by installers like you. If you have completed an installation of a Fortress Power system, share your experience with us. Selected submissions will be featured on our website, social media, and marketing materials, giving you and your work well-deserved recognition.</p>
+        <p class="highlight-text">As a thank you, the installer who completed the work will be entered to win a $250 Visa gift card.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Section -->
+  <section class="form-section" id="submit-form">
+    <div class="container">
+      <div class="form-container">
+        <div class="form-header text-center">
+          <h2>Share your installation & enter to win a $250 gift card.</h2>
+          <p>Fill out the form below and upload your photos to show off your work.</p>
+        </div>
+
+        <form [formGroup]="caseStudyForm" (ngSubmit)="onSubmit()" class="case-study-form">
+          <p class="required-legend">"<span class="req">*</span>" indicates required fields</p>
+
+          <fieldset class="form-group">
+            <legend>Name <span class="req">*</span></legend>
+            <div class="row">
+              <div class="col-half">
+                <input type="text" formControlName="firstName" id="firstName" [class.is-invalid]="submitted && caseStudyForm.get('firstName')?.invalid">
+                <label for="firstName" class="sub-label">First</label>
+              </div>
+              <div class="col-half">
+                <input type="text" formControlName="lastName" id="lastName" [class.is-invalid]="submitted && caseStudyForm.get('lastName')?.invalid">
+                <label for="lastName" class="sub-label">Last</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="companyName">Company Name <span class="req">*</span></label>
+            <input type="text" id="companyName" formControlName="companyName" class="full-width" [class.is-invalid]="submitted && caseStudyForm.get('companyName')?.invalid">
+          </div>
+
+          <div class="row">
+            <div class="col-half form-group">
+              <label for="email">Email <span class="req">*</span></label>
+              <input type="email" id="email" formControlName="email" [class.is-invalid]="submitted && caseStudyForm.get('email')?.invalid">
+            </div>
+            <div class="col-half form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" formControlName="phone">
+            </div>
+          </div>
+
+          <fieldset class="form-group">
+            <legend>Installation Location</legend>
+            <div class="row">
+              <div class="col-half">
+                <input type="text" formControlName="city" id="city">
+                <label for="city" class="sub-label">City</label>
+              </div>
+              <div class="col-half">
+                <input type="text" formControlName="state" id="state">
+                <label for="state" class="sub-label">State / Province / Region</label>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="col-half">
+                <input type="text" formControlName="zip" id="zip">
+                <label for="zip" class="sub-label">ZIP / Postal Code</label>
+              </div>
+              <div class="col-half">
+                <select formControlName="country" id="country">
+                  <option value="">Select a Country...</option>
+                  <option value="US">United States</option>
+                  <option value="CA">Canada</option>
+                  <option value="PR">Puerto Rico</option>
+                  <option value="MX">Mexico</option>
+                </select>
+                <label for="country" class="sub-label">Country</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="systemType">What type of Fortress Power system did you install? (Battery model, inverter, solar integration, etc.)</label>
+            <textarea id="systemType" formControlName="systemType" rows="4" class="full-width"></textarea>
+          </div>
+
+          <div class="row">
+            <div class="col-half form-group">
+              <label for="whyFortress">Why did you choose Fortress Power for this project?</label>
+              <textarea id="whyFortress" formControlName="whyFortress" rows="4"></textarea>
+            </div>
+            <div class="col-half form-group">
+              <label for="installationDate">When was the system installed?</label>
+              <textarea id="installationDate" formControlName="installationDate" rows="4"></textarea>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-half form-group">
+              <label for="challenges">Did you encounter any special challenges or solutions during installation?</label>
+              <textarea id="challenges" formControlName="challenges" rows="4"></textarea>
+            </div>
+            <div class="col-half form-group">
+              <label for="feedback">What feedback did you get from the customer or how did the system perform?</label>
+              <textarea id="feedback" formControlName="feedback" rows="4"></textarea>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="recommend">Would you recommend Fortress Power to others? If so, why?</label>
+            <textarea id="recommend" formControlName="recommend" rows="4" class="full-width"></textarea>
+          </div>
+
+          <div class="form-group file-upload-group">
+            <label>We would also appreciate some high-quality photos of the system (batteries, inverters, installation setup, etc.)</label>
+            <div class="file-drop-area">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+              </svg>
+              <span>Drop files here or</span>
+              <button type="button" class="btn btn-outline">Select files</button>
+            </div>
+            <small>Accepted file types: jpg, jpeg, png, pdf, Max. file size: 100 MB, Max. files: 10.</small>
+          </div>
+
+          <div class="form-group consent-group">
+            <label class="checkbox-container">
+              <input type="checkbox" formControlName="consent">
+              <span class="checkmark"></span>
+              <span class="consent-text">By checking the box, you consent to receive support text messages from Fortress Power at the number provided. Consent is not a condition of purchase. Message & data rates may apply. Message frequency varies.</span>
+            </label>
+            <div *ngIf="submitted && caseStudyForm.get('consent')?.invalid" class="error-msg">You must accept the terms.</div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg btn-submit">Submit Registration</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>

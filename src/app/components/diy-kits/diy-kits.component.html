@@ -1,0 +1,117 @@
+<div class="diy-page">
+  <!-- Hero Section -->
+  <section class="diy-hero">
+    <div class="container text-center">
+      <div class="hero-badge">
+        <i class="fas fa-bolt"></i>
+        <span>{{ 'DIY.HERO_TITLE' | translate }}</span>
+      </div>
+      <h1>{{ 'DIY.HERO_TITLE' | translate }}</h1>
+      <p class="hero-subtitle">{{ 'DIY.HERO_SUBTITLE' | translate }}</p>
+      <div class="hero-actions">
+        <a href="#kits" class="btn btn-primary btn-lg">{{ 'DIY.HERO_EXPLORE' | translate }}</a>
+        <a routerLink="/contact" class="btn btn-outline-light btn-lg">{{ 'DIY.HERO_TALK' | translate }}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits-section">
+    <div class="container">
+      <div class="benefits-grid">
+        <div class="benefit-card glass-panel">
+          <div class="icon-circle"><i class="fas fa-piggy-bank"></i></div>
+          <h3>{{ 'DIY.BENEFITS.B1_TITLE' | translate }}</h3>
+          <p>{{ 'DIY.BENEFITS.B1_DESC' | translate }}</p>
+        </div>
+        <div class="benefit-card glass-panel">
+          <div class="icon-circle"><i class="fas fa-tools"></i></div>
+          <h3>{{ 'DIY.BENEFITS.B2_TITLE' | translate }}</h3>
+          <p>{{ 'DIY.BENEFITS.B2_DESC' | translate }}</p>
+        </div>
+        <div class="benefit-card glass-panel">
+          <div class="icon-circle"><i class="fas fa-headset"></i></div>
+          <h3>{{ 'DIY.BENEFITS.B3_TITLE' | translate }}</h3>
+          <p>{{ 'DIY.BENEFITS.B3_DESC' | translate }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kits Section -->
+  <section id="kits" class="kits-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2>{{ 'DIY.KITS_TITLE' | translate }}</h2>
+        <p>{{ 'DIY.KITS_DESC' | translate }}</p>
+      </div>
+
+      <div class="kits-grid">
+        @for (kit of kits; track kit.id) {
+          <div class="kit-card" [class.featured]="kit.featured">
+            @if (kit.featured) {
+              <div class="featured-badge">{{ 'DIY.KIT_POPULAR' | translate }}</div>
+            }
+            <div class="kit-header">
+              <div class="kit-icon"><i [class]="kit.icon"></i></div>
+              <h3>{{ 'DIY.ITEMS.' + kit.key + '.TITLE' | translate }}</h3>
+              <p class="ideal-for">{{ 'DIY.ITEMS.' + kit.key + '.IDEAL_FOR' | translate }}</p>
+            </div>
+            
+            <div class="kit-specs">
+              <div class="spec-row">
+                <span class="spec-label">{{ 'DIY.SPEC_BATTERY' | translate }}</span>
+                <span class="spec-value">{{ kit.battery }}</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">{{ 'DIY.SPEC_INVERTER' | translate }}</span>
+                <span class="spec-value">{{ kit.inverter }}</span>
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li><i class="fas fa-check-circle"></i> {{ 'DIY.ITEMS.' + kit.key + '.F1' | translate }}</li>
+              <li><i class="fas fa-check-circle"></i> {{ 'DIY.ITEMS.' + kit.key + '.F2' | translate }}</li>
+              <li><i class="fas fa-check-circle"></i> {{ 'DIY.ITEMS.' + kit.key + '.F3' | translate }}</li>
+            </ul>
+
+            <a routerLink="/contact" [queryParams]="{service: 'DIY', kit: kit.id}" class="btn request-btn" [ngClass]="kit.featured ? 'btn-primary' : 'btn-outline-dark'">
+              {{ 'DIY.REQUEST_QUOTE' | translate }} <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="process-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2>{{ 'DIY.PROCESS_TITLE' | translate }}</h2>
+        <p>{{ 'DIY.PROCESS_DESC' | translate }}</p>
+      </div>
+
+      <div class="process-steps">
+        @for (step of steps; track step.number) {
+          <div class="step-card">
+            <div class="step-number">{{ step.number }}</div>
+            <div class="step-content">
+              <h4>{{ 'DIY.STEPS.' + step.key + '_TITLE' | translate }}</h4>
+              <p>{{ 'DIY.STEPS.' + step.key + '_DESC' | translate }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="diy-cta">
+    <div class="container text-center">
+      <h2>{{ 'DIY.CTA_TITLE' | translate }}</h2>
+      <p>{{ 'DIY.CTA_DESC' | translate }}</p>
+      <a routerLink="/contact" class="btn btn-white btn-lg">{{ 'DIY.CTA_BTN' | translate }}</a>
+    </div>
+  </section>
+</div>

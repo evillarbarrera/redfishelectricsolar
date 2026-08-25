@@ -1,0 +1,475 @@
+{
+  "NAV": {
+    "HOME": "Inicio",
+    "ABOUT": "Nosotros",
+    "EXPLORE": "Explora",
+    "SERVICES": "Servicios",
+    "PRODUCTS": "Productos",
+    "PROJECTS": "Proyectos",
+    "CONTACT": "Contáctanos",
+    "CASE_STUDIES": "Casos de Estudio",
+    "DIY": "Kits DIY",
+    "DIY_KITS": "Kits DIY",
+    "GET_QUOTE": "Pedir Presupuesto"
+  },
+  "FOOTER": {
+    "BRAND_DESC": "Distribuidor autorizado Fortress Power especializado en sistemas de almacenamiento de baterías para hogares, almacenamiento de energía comercial e industrial, e instalación de paneles solares en Utah.",
+    "SERVICES_TITLE": "Nuestros Servicios",
+    "SERVICE_SOLAR": "Instalación de Paneles Solares",
+    "SERVICE_OFFGRID": "Sistemas Off-Grid",
+    "SERVICE_BATTERY": "Respaldo con Baterías",
+    "SERVICE_EV": "Cargadores para Vehículos Eléctricos",
+    "SERVICE_COMMERCIAL": "Soluciones Comerciales",
+    "RIGHTS": "Todos los derechos reservados.",
+    "PRIVACY": "Política de Privacidad",
+    "TERMS": "Términos y Condiciones"
+  },
+  "HOME": {
+    "HERO": {
+      "PRODUCTS": {
+        "TITLE": "Explora Nuestros Productos",
+        "SUBTITLE": "Soluciones energéticas de primer nivel diseñadas para rendimiento y durabilidad."
+      },
+      "INSTALLATIONS": {
+        "TITLE": "Instalaciones Profesionales",
+        "SUBTITLE": "Expertos certificados garantizando que tu sistema funcione impecablemente desde el primer día."
+      },
+      "MAINTENANCE": {
+        "TITLE": "Mantención Confiable",
+        "SUBTITLE": "Soporte continuo y optimización para mantener tu energía fluyendo."
+      },
+      "OFFGRID": {
+        "TITLE": "Independencia Total",
+        "SUBTITLE": "Soluciones Off-Grid para energía confiable, estés donde estés."
+      }
+    },
+    "DISTRIBUTOR_TITLE": "Distribuidor Autorizado de Fortress Power — Baterías para Hogares y Comercios",
+    "DISTRIBUTOR_DESC": "Somos instaladores certificados y distribuidores oficiales de Fortress Power, especializados en sistemas de almacenamiento de baterías para hogares, soluciones de energía comercial e industrial, y proyectos solares en Utah.",
+    "VIEW_PRODUCTS": "Ver Productos Fortress"
+  },
+  "PRODUCTS": {
+    "TITLE": "Explore los productos Fortress Power",
+    "SUBTITLE": "Seguro. Escalable. Creado para la independencia energética.",
+    "DISTRIBUTOR_NOTICE_TITLE": "Distribuidor Autorizado Oficial",
+    "DISTRIBUTOR_NOTICE_DESC": "Como socios certificados y distribuidores autorizados de Fortress Power, RedFish Electric Solar garantiza productos auténticos, instalación profesional y soporte técnico localizado.",
+    "INTRO": "Fortress Power ofrece una línea completa de sistemas de almacenamiento de baterías para hogares, instalaciones comerciales y aplicaciones industriales, respaldados por tecnología de fosfato de hierro y litio (LFP) y soporte técnico en EE. UU. Desde baterías compactas para el hogar hasta sistemas C&I de alta capacidad, RedFish Electric Solar brinda instalación experta y garantía completa.",
+    "CAT_RESIDENTIAL_TITLE": "🏠 Sistemas de Almacenamiento de Baterías para el Hogar",
+    "CAT_RESIDENTIAL_DESC": "Nuestros productos residenciales están diseñados para propietarios que buscan respaldo total del hogar, mayor autoconsumo solar o independencia energética completa. Los sistemas de baterías LFP de 48V e inversores híbridos de Fortress Power ofrecen almacenamiento limpio y seguro para cualquier tamaño de hogar — con más de 6,000 ciclos de vida útil e integración solar perfecta.",
+    "CAT_COMMERCIAL_TITLE": "🏢 Almacenamiento de Energía Comercial e Industrial (C&I)",
+    "CAT_COMMERCIAL_DESC": "La línea C&I de Fortress Power ofrece almacenamiento de baterías escalable para negocios comerciales, bodegas, escuelas e instalaciones industriales. Reduzca cargos por picos de demanda, fortalezca la resiliencia energética y acceda a incentivos de red mediante integración VPP. Con sistemas de alta capacidad, monitoreo 24/7 y confiabilidad industrial, nuestra solución C&I se adapta desde pequeños negocios hasta grandes operaciones industriales.",
+    "CONTACT_SALE": "Contactar para Venta e Instalación",
+    "ITEMS": {
+      "ENVY_DUO_21": {
+        "NAME": "Fortress Power Envy Duo 21",
+        "DESC": "Inversor solar híbrido para sistemas de almacenamiento de energía residenciales y comerciales ligeros."
+      },
+      "EDGEON_DUO": {
+        "NAME": "Fortress Power EdgeOn Duo 9 15",
+        "DESC": "Inversor solar híbrido con cargador de batería integrado e interruptor de transferencia para instalaciones residenciales."
+      },
+      "EBOOST": {
+        "NAME": "Fortress Power eBoost 16kWh",
+        "DESC": "Sistema de almacenamiento de energía en batería LFP escalable para uso residencial y comercial ligero."
+      },
+      "EFORCE": {
+        "NAME": "Fortress Power eForce 9.6kWh",
+        "DESC": "Sistema de almacenamiento de energía de batería LFP apilable para toda la casa con clasificación IP65."
+      },
+      "ENVY_8_10": {
+        "NAME": "Envy 8/10kW Inverter",
+        "DESC": "Un inversor híbrido diseñado para simplificar las instalaciones residenciales combinando un inversor, cargador de batería y un interruptor de transferencia en una sola unidad."
+      }
+    },
+    "CATALOG": {
+      "FILTERS": {
+        "ALL": "Todos los Equipos",
+        "RESIDENTIAL": "Baterías Residenciales",
+        "COMMERCIAL": "Comercial e Industrial",
+        "INVERTERS": "Inversores Híbridos",
+        "ACCESSORIES": "Accesorios y Monitoreo"
+      },
+      "ACTIONS": {
+        "ADD_TO_QUOTE": "Añadir a Cotización"
+      },
+      "EMPTY": "No hay productos en esta categoría.",
+      "QUOTE": {
+        "TITLE": "Tu Cotización",
+        "EMPTY": "No has añadido ningún equipo a tu cotización aún.",
+        "CONTACT_TITLE": "Datos de Contacto",
+        "NAME_PLACEHOLDER": "Tu nombre completo",
+        "PHONE_PLACEHOLDER": "Teléfono (WhatsApp)",
+        "EMAIL_PLACEHOLDER": "Correo electrónico (Opcional)",
+        "WHATSAPP_CTA": "Solicitar por WhatsApp"
+      },
+      "WHATSAPP": {
+        "HEADER": "Nueva Solicitud de Cotización RedFish Electric Solar",
+        "NAME_LABEL": "Nombre",
+        "PHONE_LABEL": "Teléfono",
+        "EMAIL_LABEL": "Email",
+        "ITEMS_LABEL": "Equipos Solicitados",
+        "FOOTER": "Enviado desde el E-commerce de Cotizaciones"
+      },
+      "ITEMS": {
+        "eforce": {
+          "NAME": "ESS apilable eForce",
+          "DESC": "Sistema de baterías modular y apilable para todo el hogar, ampliable hasta 153 kWh."
+        },
+        "eboost": {
+          "NAME": "eBoost Scalable ESS",
+          "DESC": "Solución modular de almacenamiento de energía de gran capacidad, ampliable hasta 512 kWh."
+        },
+        "eflex-max": {
+          "NAME": "eFlex MAX 5.4 kWh",
+          "DESC": "Potencia de nueva generación en un tamaño familiar para almacenamiento flexible."
+        },
+        "evault-max": {
+          "NAME": "eVault MAX 18.5 kWh",
+          "DESC": "Nuestra batería insignia de alta capacidad diseñada para el respaldo de todo el hogar."
+        },
+        "envy-12k": {
+          "NAME": "Inversor Envy True 12kW",
+          "DESC": "Un potente inversor híbrido de fase dividida con controles avanzados diseñado para grandes sistemas."
+        },
+        "envy-8-10k": {
+          "NAME": "Inversor Envy 8/10kW",
+          "DESC": "Combina un inversor, un cargador de baterías y un interruptor de transferencia en una sola unidad."
+        },
+        "envy-duo-21": {
+          "NAME": "Inversor Envy Duo 21",
+          "DESC": "Potente inversor híbrido de 48 V diseñado para satisfacer necesidades residenciales y comerciales exigentes."
+        },
+        "solo-6-5": {
+          "NAME": "Inversor Solo 6.5K",
+          "DESC": "Flexible inversor híbrido de 6,5 kW diseñado para la vida fuera de la red y energía de reserva."
+        },
+        "edgeon-duo": {
+          "NAME": "Inversor EdgeOn Duo 9/15",
+          "DESC": "Inversores híbridos de fase dividida de alto rendimiento diseñados para energía solar."
+        },
+        "espire-mini": {
+          "NAME": "eSpire Mini",
+          "DESC": "Solución llave en mano totalmente integrada y preconfigurada que oscila entre 81 kWh y 266 kWh."
+        },
+        "espire-306": {
+          "NAME": "eSpire 306",
+          "DESC": "Sistema de almacenamiento en batería comercial e industrial que ofrece hasta 554 kWh."
+        },
+        "espire-nano": {
+          "NAME": "eSpire Nano",
+          "DESC": "Solución modular y preconfigurada de almacenamiento de energía acoplada CC/CA para C&I."
+        },
+        "keystone-ems": {
+          "NAME": "Keystone EMS",
+          "DESC": "La plataforma en la nube y el controlador de microrredes asegura su energía con herramientas avanzadas."
+        },
+        "guardian": {
+          "NAME": "Dispositivos Guardian",
+          "DESC": "Solución inteligente de supervisión y control para acceso en tiempo real a su sistema de almacenamiento."
+        },
+        "durarack": {
+          "NAME": "DuraRack",
+          "DESC": "Gabinete para agilizar la instalación, proteger los equipos y mantener una estética limpia."
+        },
+        "flextower": {
+          "NAME": "FlexTower",
+          "DESC": "Combina batería, controlador y un inversor en una sola unidad con panel de control LCD."
+        }
+      }
+    }
+  },
+  "SERVICES": {
+    "HERO_TITLE": "Baterías de Almacenamiento para Hogares y Negocios — Instaladores Certificados en Utah",
+    "HERO_SUBTITLE": "Desde sistemas de baterías residenciales hasta almacenamiento de energía comercial e industrial (C&I), instalamos soluciones llave en mano con tecnología LFP Fortress Power y profesionales certificados NABCEP.",
+    "HERO_CTA": "Solicite una Cotización Gratis",
+    "STATS": {
+      "PROJECTS": "Proyectos Completados",
+      "YEARS": "Años de Experiencia",
+      "SATISFACTION": "Satisfacción del Cliente",
+      "CERTIFIED": "Licenciados y Asegurados"
+    },
+    "SECTION_TITLE": "Nuestros Servicios",
+    "SECTION_SUBTITLE": "Ofrecemos soluciones energéticas integrales adaptadas a sus necesidades — desde baterías residenciales y paneles solares hasta almacenamiento de energía comercial e industrial (C&I) con gestión de picos de demanda.",
+    "ITEMS": {
+      "BATTERY": {
+        "TITLE": "Almacenamiento de Baterías para el Hogar y Energía de Respaldo",
+        "DESC": "Proteja su hogar con un sistema de almacenamiento de baterías de fosfato de hierro y litio (LFP). Nuestras baterías Fortress Power — incluyendo el eForce 9.6kWh y eBoost 16kWh — brindan respaldo confiable para toda la vivienda: luces, refrigeradores, dispositivos médicos y cargas críticas. Nunca más se quede sin energía.",
+        "FEATURES": {
+          "F1": "Respaldo total del hogar o cargas críticas",
+          "F2": "Integración con interruptor de transferencia automático",
+          "F3": "Química LFP para más de 6,000 ciclos de vida",
+          "F4": "Monitoreo en tiempo real vía aplicación móvil"
+        }
+      },
+      "SOLAR": {
+        "TITLE": "Instalación de Paneles Solares",
+        "DESC": "Maximice su independencia energética con un sistema de paneles solares diseñado e instalado profesionalmente. Nos encargamos de todo, desde la evaluación del sitio y permisos hasta la instalación e interconexión, asegurando que su sistema esté optimizado para máxima generación y ahorro.",
+        "FEATURES": {
+          "F1": "Diseño de sistema personalizado para su propiedad",
+          "F2": "Marcas de paneles Tier-1 para durabilidad",
+          "F3": "Integración perfecta con inversores Fortress Power",
+          "F4": "Asistencia con medición neta y coordinación con la utilidad"
+        }
+      },
+      "OFFGRID": {
+        "TITLE": "Soluciones Aisladas y Remotas",
+        "DESC": "Viva de forma independiente con almacenamiento de energía escalable que funciona a la perfección con energía solar y generadores. Perfecto para cabañas remotas, granjas u hogares sin acceso confiable a la red eléctrica. Nuestros sistemas están diseñados para darle autonomía energética total.",
+        "FEATURES": {
+          "F1": "Bancos de baterías escalables hasta 64kWh+",
+          "F2": "Integración con arranque automático de generador",
+          "F3": "Gabinetes robustos resistentes a la intemperie",
+          "F4": "Monitoreo y gestión remota"
+        }
+      },
+      "EV": {
+        "TITLE": "Instalación de Cargadores para Vehículos Eléctricos",
+        "DESC": "Prepare su hogar o negocio para el futuro con la instalación profesional de cargadores para vehículos eléctricos. Instalamos cargadores Nivel 2 de marcas líderes, optimizados para funcionar junto con su sistema solar y de baterías para máxima eficiencia y mínima dependencia de la red.",
+        "FEATURES": {
+          "F1": "Cargadores residenciales y comerciales Nivel 2",
+          "F2": "Programación inteligente para cargar en horas valle",
+          "F3": "Actualizaciones de panel y trabajo eléctrico incluidos",
+          "F4": "Integración de carga con energía solar"
+        }
+      },
+      "MONITORING": {
+        "TITLE": "Monitoreo Energético y Gestión de Facturas",
+        "DESC": "Tome el control de sus costos de electricidad con gestión energética inteligente. Nuestros sistemas almacenan energía durante horas de menor consumo y la utilizan cuando las tarifas son más altas, reduciendo drásticamente sus facturas mensuales. Ideal para hogares en zonas con tarifas por tiempo de uso.",
+        "FEATURES": {
+          "F1": "Optimización de tarifas por tiempo de uso",
+          "F2": "Dashboards de consumo en tiempo real",
+          "F3": "Reducción automática de picos y desplazamiento de carga",
+          "F4": "Maximización del autoconsumo"
+        }
+      },
+      "COMMERCIAL": {
+        "TITLE": "Almacenamiento de Energía Comercial e Industrial (C&I)",
+        "DESC": "Reduzca cargos por demanda, mejore la resiliencia energética y acceda a incentivos de red. Nuestros sistemas Fortress Power para negocios comerciales e instalaciones industriales son ideales para bodegas, escuelas, fábricas y comercios — con capacidad escalable, integración VPP y monitoreo 24/7.",
+        "FEATURES": {
+          "F1": "Reducción de cargos por demanda hasta un 40%",
+          "F2": "Listos para VPP y programas de incentivos",
+          "F3": "Sistemas de baterías escalables de alta capacidad",
+          "F4": "Monitoreo y soporte comercial 24/7"
+        }
+      }
+    },
+    "WHY_TITLE": "¿Por Qué Elegir RedFish Electric Solar para su Sistema de Baterías?",
+    "WHY_SUBTITLE": "Combinamos experiencia certificada NABCEP con tecnología LFP Fortress Power para entregar sistemas de baterías residenciales, soluciones comerciales e instalaciones solares con más de 20 años de vida útil.",
+    "WHY_ITEMS": {
+      "OFFGRID": {
+        "TITLE": "Sistemas Off-Grid para Tu Independencia Energética",
+        "DESC": "Asegura energía 24/7 para tu hogar, rancho o propiedad remota con sistemas Off-Grid de alto rendimiento. Contáctanos hoy para solicitar una evaluación y cotización gratuita."
+      },
+      "CERTIFIED": {
+        "TITLE": "Instaladores Certificados",
+        "DESC": "Nuestro equipo cuenta con certificaciones NABCEP y de fabricantes, garantizando que cada instalación cumpla con los más altos estándares de seguridad y rendimiento."
+      },
+      "FORTRESS": {
+        "TITLE": "Socio Fortress Power",
+        "DESC": "Como distribuidor autorizado e instalador certificado, ofrecemos productos genuinos Fortress Power con garantía completa y soporte técnico local."
+      },
+      "LICENSED": {
+        "TITLE": "Licenciados y Asegurados",
+        "DESC": "Contratista eléctrico con licencia completa y cobertura de seguro integral. Su inversión está protegida de principio a fin."
+      },
+      "LOCAL": {
+        "TITLE": "Soporte Local",
+        "DESC": "No somos una corporación sin rostro. Brindamos soporte personalizado y local antes, durante y después de cada proyecto."
+      }
+    },
+    "CTA_TITLE": "¿Listo para Instalar su Sistema de Almacenamiento de Baterías?",
+    "CTA_SUBTITLE": "Obtenga una consulta gratuita y evaluación energética personalizada. Ya sea que necesite baterías para su hogar o un sistema de almacenamiento comercial e industrial a gran escala, lo diseñamos e instalamos con permisos y garantía completa.",
+    "CTA_QUOTE": "Solicitar Cotización Gratis",
+    "CTA_PRODUCTS": "Explorar Productos",
+    "LEARN_MORE": "Más Información",
+    "OFFGRID_DIAGRAM": {
+      "SOLAR": "Paneles Solares",
+      "INVERTER": "Inversor",
+      "BATTERY": "Banco de Baterías",
+      "HOME": "Tu Hogar"
+    }
+  },
+  "DIY": {
+    "HERO_TITLE": "Hazlo Tú Mismo. Hecho Bien.",
+    "HERO_SUBTITLE": "Kits solares y de almacenamiento de energía completos y preconfigurados diseñados para el propietario ambicioso. Ahorra miles en instalación con nuestro soporte certificado.",
+    "HERO_EXPLORE": "Explorar Kits",
+    "HERO_TALK": "Hablar con un Experto",
+    "BENEFITS": {
+      "B1_TITLE": "Ahorra Miles",
+      "B1_DESC": "Al realizar la instalación tú mismo, eliminas los costos de mano de obra, que pueden representar hasta el 50% de un proyecto solar tradicional.",
+      "B2_TITLE": "Preconfigurado",
+      "B2_DESC": "Nuestros kits vienen con todo lo que necesitas. Sin adivinar qué inversor funciona con qué batería. Todo está certificado por Fortress Power.",
+      "B3_TITLE": "Soporte Local",
+      "B3_DESC": "No solo enviamos cajas. RedFish Electric Solar brinda orientación, documentos de permisos y soporte para garantizar que tu proyecto DIY sea un éxito."
+    },
+    "KITS_TITLE": "Kits de Energía Listos para Instalar",
+    "KITS_DESC": "Elige el sistema que se adapte a tus metas energéticas. Todos los kits cuentan con baterías premium de fosfato de hierro y litio (LiFePO4) de Fortress Power.",
+    "KIT_POPULAR": "Más Popular",
+    "SPEC_BATTERY": "Batería:",
+    "SPEC_INVERTER": "Inversor:",
+    "REQUEST_QUOTE": "Solicitar Cotización",
+    "ITEMS": {
+      "ESSENTIAL": {
+        "TITLE": "Respaldo Esencial",
+        "IDEAL_FOR": "Respaldo básico para cargas esenciales (refrigerador, luces, wifi)",
+        "F1": "Fácil de instalar",
+        "F2": "Tamaño compacto",
+        "F3": "Expandible hasta 4 unidades"
+      },
+      "ADVANCED": {
+        "TITLE": "Energía para Todo el Hogar",
+        "IDEAL_FOR": "Respaldo total del hogar y autoconsumo solar diario",
+        "F1": "Almacenamiento masivo",
+        "F2": "Pantalla táctil",
+        "F3": "Comunicación en circuito cerrado"
+      },
+      "OFFGRID": {
+        "TITLE": "Independencia Total",
+        "IDEAL_FOR": "Cabañas fuera de la red o independencia total de la red eléctrica",
+        "F1": "Alta eficiencia en alto voltaje",
+        "F2": "Clasificación para exteriores",
+        "F3": "Integración perfecta"
+      }
+    },
+    "PROCESS_TITLE": "Tu Camino a la Independencia Energética",
+    "PROCESS_DESC": "Instalar tu propio sistema es más fácil de lo que crees cuando tienes al socio adecuado.",
+    "STEPS": {
+      "S1_TITLE": "Elige Tu Kit",
+      "S1_DESC": "Selecciona el kit preconfigurado de Fortress Power que se adapte a tus necesidades de energía y presupuesto.",
+      "S2_TITLE": "Planifica y Prepara",
+      "S2_DESC": "Te proporcionamos la documentación y las guías que necesitas para los permisos locales y el diseño.",
+      "S3_TITLE": "Instala con Soporte",
+      "S3_DESC": "Sigue nuestros videos paso a paso. Si te quedas atascado, nuestro equipo de soporte local está listo para ayudarte."
+    },
+    "CTA_TITLE": "¿No estás seguro de qué kit es el adecuado para ti?",
+    "CTA_DESC": "Nuestros consultores energéticos pueden ayudarte a dimensionar el sistema perfecto para tu hogar basándose en tu factura de servicios y metas.",
+    "CTA_BTN": "Obtén una Consulta Gratuita"
+  },
+  "THANKYOU": {
+    "TITLE": "¡Gracias — Recibimos tu Solicitud!",
+    "SUBTITLE_CONTACT": "Tu mensaje fue recibido. Un especialista en energía de RedFish Electric Solar se pondrá en contacto contigo dentro de 1 día hábil para hablar sobre tu proyecto.",
+    "SUBTITLE_QUOTE": "Tu solicitud de cotización fue enviada por WhatsApp. Nuestro equipo revisará tu lista de equipos y te contactará pronto con precios y detalles de instalación.",
+    "NEXT_TITLE": "¿Qué sigue ahora?",
+    "STEP1": "Recibirás un correo de confirmación con el resumen de tu solicitud.",
+    "STEP2": "Un especialista certificado te llamará para agendar una evaluación gratuita en sitio.",
+    "STEP3": "Diseñaremos una solución de baterías o energía solar personalizada para tu hogar o negocio.",
+    "CTA_PRODUCTS": "Ver Productos",
+    "CTA_HOME": "Volver al Inicio",
+    "REDIRECT_PREFIX": "Redirigiendo al inicio en",
+    "REDIRECT_SUFFIX": "",
+    "REDIRECT_CANCEL": "Cancelar"
+  },
+  "ABOUT": {
+    "HERO_BADGE": "Sobre RedFish Electric Solar",
+    "HERO_TITLE": "Construido con confianza. Impulsado por energía limpia.",
+    "HERO_SUBTITLE": "Somos un equipo local de profesionales con licencia que ayuda a familias y empresas a tomar control de su energía con soluciones solares, de almacenamiento y respaldo confiables.",
+    "STORY": {
+      "TITLE": "Nuestra Historia",
+      "P1": "RedFish Electric Solar nació con una misión simple: hacer que la tecnología de energía limpia avanzada sea práctica, segura y accesible para cada propietario. Desde la primera visita técnica hasta la puesta en marcha final, nos enfocamos en claridad, calidad y rendimiento a largo plazo.",
+      "P2": "Como socio autorizado de Fortress Power, diseñamos sistemas adaptados a objetivos reales: protección ante apagones, reducción de facturas eléctricas e independencia energética. Cada proyecto se construye con mano de obra certificada y responsabilidad local."
+    },
+    "MISSION": {
+      "TITLE": "Nuestra Misión",
+      "DESC": "Entregar soluciones energéticas confiables que protejan hogares y negocios, reduciendo costos e impacto ambiental."
+    },
+    "VISION": {
+      "TITLE": "Nuestra Visión",
+      "DESC": "Liderar la transición hacia comunidades energéticas resilientes y descentralizadas, impulsadas por energía solar y almacenamiento inteligente."
+    },
+    "VALUES": {
+      "TITLE": "Lo que Nos Define",
+      "SUBTITLE": "Nuestro trabajo se guía por estándares técnicos sólidos y un enfoque centrado en las personas.",
+      "ITEMS": {
+        "SAFETY": {
+          "TITLE": "Seguridad Primero",
+          "DESC": "Diseño e instalación conforme a norma, priorizando a tu familia, equipo y propiedad."
+        },
+        "QUALITY": {
+          "TITLE": "Calidad Certificada",
+          "DESC": "Productos de alto desempeño y estándares de instalación certificados desde la planificación hasta la activación."
+        },
+        "TRUST": {
+          "TITLE": "Servicio Transparente",
+          "DESC": "Tiempos claros, recomendaciones honestas y soporte ágil antes y después de la instalación."
+        },
+        "SUSTAINABILITY": {
+          "TITLE": "Impacto a Largo Plazo",
+          "DESC": "Sistemas energéticos diseñados para reducir emisiones, mejorar resiliencia y crear valor duradero."
+        }
+      }
+    },
+    "CTA": {
+      "TITLE": "¿Listo para construir tu futuro energético?",
+      "SUBTITLE": "Habla con nuestro equipo y recibe un plan personalizado para tu hogar o negocio.",
+      "PRIMARY": "Solicitar consulta gratuita",
+      "SECONDARY": "Explorar productos"
+    }
+  },
+  "AVALON": {
+    "HERO": {
+      "BADGE": "Nuevo Lanzamiento",
+      "LEAD": "Un sistema de almacenamiento de energia y gestion inteligente todo en uno. El futuro de la energia domestica ya esta aqui.",
+      "CTA_PRIMARY": "Solicitar Cotizacion"
+    },
+    "FEATURES": {
+      "TITLE_A": "Ingenieria de",
+      "TITLE_B": "Proxima Generacion",
+      "SUBTITLE": "Todo lo que necesitas para la independencia energetica, disenado en perfecta armonia.",
+      "CARDS": {
+        "ALL_IN_ONE": {
+          "TITLE": "Todo en Uno",
+          "DESC": "Inversor hibrido de alto voltaje y panel de energia inteligente integrados. Menos componentes, instalacion mas rapida y diseno minimalista."
+        },
+        "MODULAR": {
+          "TITLE": "Diseno Modular",
+          "DESC": "Apilable y expandible. Anade multiples paquetes de baterias segun crezcan tus necesidades energeticas."
+        },
+        "INSTANT": {
+          "TITLE": "Transicion Instantanea",
+          "DESC": "Respaldo de todo el hogar sin interrupciones durante apagones. Tu vida no se detiene."
+        },
+        "INTEGRATION": {
+          "TITLE": "Integracion Perfecta",
+          "DESC": "Compatible de forma nativa con generadores y carga de vehiculos electricos. Control total desde una sola plataforma."
+        }
+      }
+    },
+    "SMART_PANEL": {
+      "TITLE": "El Cerebro de tu Hogar",
+      "DESC_A": "El",
+      "DESC_B": "del sistema Avalon revoluciona la forma en que consumes energia. Al integrar todo en un solo paquete estilizado, reduces el espacio requerido en la pared y maximizas la eficiencia de tu energia solar.",
+      "BULLETS": {
+        "B1": "Monitoreo en tiempo real desde tu smartphone",
+        "B2": "Optimizacion de tarifas segun horario",
+        "B3": "Control inteligente de cargas pesadas"
+      }
+    },
+    "CTA": {
+      "TITLE": "Listo para el futuro?",
+      "SUBTITLE": "Da el paso hacia la independencia energetica total con Avalon.",
+      "BUTTON": "Solicitar tu Sistema Avalon"
+    }
+  },
+  "CONTACT": {
+    "HERO_TITLE": "Ponte en Contacto",
+    "HERO_SUBTITLE": "¿Listo para tomar el control de tu energía? Contacta a nuestros expertos locales hoy mismo.",
+    "INFO_TITLE": "Información de Contacto",
+    "PHONE": "Teléfono",
+    "EMAIL": "Correo Electrónico",
+    "ADDRESS": "Dirección",
+    "HOURS": "Horario de Atención",
+    "HOURS_DESC": "Lun - Vie: 8:00 AM - 5:00 PM",
+    "FORM_TITLE": "Envíanos un Mensaje",
+    "FORM_NAME": "Nombre Completo",
+    "FORM_EMAIL": "Correo Electrónico",
+    "FORM_PHONE": "Número de Teléfono",
+    "FORM_SERVICE": "Servicio de Interés",
+    "FORM_MESSAGE": "¿En qué podemos ayudarte?",
+    "FORM_SUBMIT": "Enviar Mensaje",
+    "SERVICE_OPTS": {
+      "SOLAR": "Instalación de Paneles Solares",
+      "BATTERY": "Sistema de Baterías de Respaldo",
+      "DIY": "Kit Solar DIY",
+      "COMMERCIAL": "Soluciones Comerciales",
+      "OTHER": "Otro"
+    }
+  }
+}

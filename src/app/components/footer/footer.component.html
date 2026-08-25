@@ -1,0 +1,94 @@
+<footer class="main-footer">
+  <!-- Top Section: Contact & Links -->
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Brand & About -->
+        <div class="footer-col brand-col">
+          <a routerLink="/" class="footer-logo">
+            <!-- Reuse navbar logo or similar text -->
+            <span class="brand-text">REDFISH <span class="accent">ELECTRIC SOLAR</span></span>
+          </a>
+          <p class="brand-desc">
+            {{ 'FOOTER.BRAND_DESC' | translate }}
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col links-col">
+          <h4>{{ 'NAV.EXPLORE' | translate }}</h4>
+          <ul class="footer-menu">
+            <li><a routerLink="/">{{ 'NAV.HOME' | translate }}</a></li>
+            <li><a routerLink="/about">{{ 'NAV.ABOUT' | translate }}</a></li>
+            <li><a routerLink="/products">{{ 'NAV.PRODUCTS' | translate }}</a></li>
+            <li><a routerLink="/diy-kits">{{ 'NAV.DIY_KITS' | translate }}</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-col links-col">
+          <h4>{{ 'FOOTER.SERVICES_TITLE' | translate }}</h4>
+          <ul class="footer-menu">
+            <li><a routerLink="/">{{ 'FOOTER.SERVICE_SOLAR' | translate }}</a></li>
+            <li><a routerLink="/">{{ 'FOOTER.SERVICE_OFFGRID' | translate }}</a></li>
+            <li><a routerLink="/">{{ 'FOOTER.SERVICE_BATTERY' | translate }}</a></li>
+            <li><a routerLink="/">{{ 'FOOTER.SERVICE_EV' | translate }}</a></li>
+            <li><a routerLink="/">{{ 'FOOTER.SERVICE_COMMERCIAL' | translate }}</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-col contact-col">
+          <h4>{{ 'NAV.CONTACT' | translate }}</h4>
+          <ul class="contact-list">
+            <li>
+              <div class="icon-wrap"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="contact-text">
+                <strong>{{ 'CONTACT.ADDRESS' | translate }}:</strong><br>
+                1577 North 3700 West<br>
+                Lehi, Utah 84084
+              </div>
+            </li>
+            <li>
+              <div class="icon-wrap"><i class="fas fa-phone-alt"></i></div>
+              <div class="contact-text">
+                <strong>{{ 'CONTACT.PHONE' | translate }}:</strong><br>
+                <a href="tel:+13194716846">+1 (319) 471-6846</a>
+              </div>
+            </li>
+            <li>
+              <div class="icon-wrap"><i class="fas fa-envelope"></i></div>
+              <div class="contact-text">
+                <strong>{{ 'CONTACT.EMAIL' | translate }}:</strong><br>
+                <a href="mailto:soporte@redfishelectricsolar.com">soporte&#64;redfishelectricsolar.com</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Section: Copyright & Legal -->
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="bottom-content">
+        <p class="copyright">
+          &copy; {{ currentYear }} RedFish Electric Solar. {{ 'FOOTER.RIGHTS' | translate }}
+        </p>
+        <div class="legal-links">
+          <a href="#">{{ 'FOOTER.PRIVACY' | translate }}</a>
+          <span class="divider">|</span>
+          <a href="#">{{ 'FOOTER.TERMS' | translate }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

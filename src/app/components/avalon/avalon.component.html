@@ -1,0 +1,94 @@
+<div class="avalon-premium-page">
+  
+  <!-- 1. Immersive Hero Section -->
+  <section class="avalon-hero">
+    <div class="hero-background"></div>
+    <div class="container hero-content">
+      <div class="hero-text-content">
+        <div class="avalon-badge fade-in-up">{{ 'AVALON.HERO.BADGE' | translate }}</div>
+        <h1 class="fade-in-up delay-1">Avalon <br><span class="highlight">High Voltage System</span></h1>
+        <p class="lead fade-in-up delay-2">{{ 'AVALON.HERO.LEAD' | translate }}</p>
+        
+        <div class="action-buttons fade-in-up delay-3">
+          <a routerLink="/contact" [queryParams]="{service: 'Solar', kit: 'avalon'}" class="btn btn-avalon-primary">
+            {{ 'AVALON.HERO.CTA_PRIMARY' | translate }} <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual fade-in">
+        <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=1000&q=80" alt="Avalon High Voltage System" class="floating-image">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Feature Grid (Bento Box Design) -->
+  <section class="avalon-features-section">
+    <div class="container">
+      <div class="section-title text-center mb-5">
+        <h2>{{ 'AVALON.FEATURES.TITLE_A' | translate }} <span class="highlight">{{ 'AVALON.FEATURES.TITLE_B' | translate }}</span></h2>
+        <p>{{ 'AVALON.FEATURES.SUBTITLE' | translate }}</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Card 1 -->
+        <div class="bento-card glass-panel span-2">
+          <div class="bento-icon"><i class="fas fa-microchip"></i></div>
+          <h3>{{ 'AVALON.FEATURES.CARDS.ALL_IN_ONE.TITLE' | translate }}</h3>
+          <p>{{ 'AVALON.FEATURES.CARDS.ALL_IN_ONE.DESC' | translate }}</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bento-card glass-panel">
+          <div class="bento-icon"><i class="fas fa-layer-group"></i></div>
+          <h3>{{ 'AVALON.FEATURES.CARDS.MODULAR.TITLE' | translate }}</h3>
+          <p>{{ 'AVALON.FEATURES.CARDS.MODULAR.DESC' | translate }}</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bento-card glass-panel">
+          <div class="bento-icon"><i class="fas fa-bolt"></i></div>
+          <h3>{{ 'AVALON.FEATURES.CARDS.INSTANT.TITLE' | translate }}</h3>
+          <p>{{ 'AVALON.FEATURES.CARDS.INSTANT.DESC' | translate }}</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bento-card glass-panel span-2">
+          <div class="bento-icon"><i class="fas fa-charging-station"></i></div>
+          <h3>{{ 'AVALON.FEATURES.CARDS.INTEGRATION.TITLE' | translate }}</h3>
+          <p>{{ 'AVALON.FEATURES.CARDS.INTEGRATION.DESC' | translate }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Smart Energy Panel Callout -->
+  <section class="avalon-showcase">
+    <div class="container">
+      <div class="showcase-layout no-image">
+        <div class="showcase-text text-center">
+          <h2>{{ 'AVALON.SMART_PANEL.TITLE' | translate }}</h2>
+          <p class="mx-auto" style="max-width: 800px;">
+            {{ 'AVALON.SMART_PANEL.DESC_A' | translate }} <strong>Smart Energy Panel</strong> {{ 'AVALON.SMART_PANEL.DESC_B' | translate }}
+          </p>
+          <ul class="check-list justify-content-center mt-4">
+            <li><i class="fas fa-check"></i> {{ 'AVALON.SMART_PANEL.BULLETS.B1' | translate }}</li>
+            <li><i class="fas fa-check"></i> {{ 'AVALON.SMART_PANEL.BULLETS.B2' | translate }}</li>
+            <li><i class="fas fa-check"></i> {{ 'AVALON.SMART_PANEL.BULLETS.B3' | translate }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive CTA -->
+  <section class="avalon-cta">
+    <div class="container text-center">
+      <h2>{{ 'AVALON.CTA.TITLE' | translate }}</h2>
+      <p>{{ 'AVALON.CTA.SUBTITLE' | translate }}</p>
+      <a routerLink="/contact" [queryParams]="{service: 'Solar', kit: 'avalon'}" class="btn btn-avalon-primary btn-lg pulse-animation">
+        {{ 'AVALON.CTA.BUTTON' | translate }} <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,109 @@
+<div class="contact-page">
+  <!-- Hero Section -->
+  <section class="contact-hero">
+    <div class="container text-center">
+      <h1>{{ 'CONTACT.HERO_TITLE' | translate }}</h1>
+      <p class="hero-subtitle">{{ 'CONTACT.HERO_SUBTITLE' | translate }}</p>
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="contact-content-section">
+    <div class="container">
+      <div class="contact-grid">
+        
+        <!-- Left: Contact Info -->
+        <div class="contact-info">
+          <h2>{{ 'CONTACT.INFO_TITLE' | translate }}</h2>
+          <div class="info-card">
+            <div class="info-item">
+              <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
+              <div class="details">
+                <span class="label">{{ 'CONTACT.PHONE' | translate }}</span>
+                <a href="tel:+13194716846" class="value">+1 (319) 471-6846</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+              <div class="details">
+                <span class="label">{{ 'CONTACT.EMAIL' | translate }}</span>
+                <a href="mailto:soporte@redfishelectricsolar.com" class="value">soporte&#64;redfishelectricsolar.com</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="details">
+                <span class="label">{{ 'CONTACT.ADDRESS' | translate }}</span>
+                <span class="value">1577 North 3700 West<br>Lehi, Utah 84084</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="icon-circle"><i class="fas fa-clock"></i></div>
+              <div class="details">
+                <span class="label">{{ 'CONTACT.HOURS' | translate }}</span>
+                <span class="value">{{ 'CONTACT.HOURS_DESC' | translate }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Contact Form -->
+        <div class="contact-form-container">
+          <h2>{{ 'CONTACT.FORM_TITLE' | translate }}</h2>
+          
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="modern-form">
+            <div class="form-group">
+              <label for="name">{{ 'CONTACT.FORM_NAME' | translate }}</label>
+              <input type="text" id="name" formControlName="name" [class.error]="isSubmitted && contactForm.get('name')?.errors">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">{{ 'CONTACT.FORM_EMAIL' | translate }}</label>
+                <input type="email" id="email" formControlName="email" [class.error]="isSubmitted && contactForm.get('email')?.errors">
+              </div>
+              <div class="form-group">
+                <label for="phone">{{ 'CONTACT.FORM_PHONE' | translate }}</label>
+                <input type="tel" id="phone" formControlName="phone" [class.error]="isSubmitted && contactForm.get('phone')?.errors">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="service">{{ 'CONTACT.FORM_SERVICE' | translate }}</label>
+              <select id="service" formControlName="service">
+                <option value="" disabled selected>-- Select an option --</option>
+                <option value="Solar">{{ 'CONTACT.SERVICE_OPTS.SOLAR' | translate }}</option>
+                <option value="Battery">{{ 'CONTACT.SERVICE_OPTS.BATTERY' | translate }}</option>
+                <option value="DIY">{{ 'CONTACT.SERVICE_OPTS.DIY' | translate }}</option>
+                <option value="Commercial">{{ 'CONTACT.SERVICE_OPTS.COMMERCIAL' | translate }}</option>
+                <option value="Other">{{ 'CONTACT.SERVICE_OPTS.OTHER' | translate }}</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">{{ 'CONTACT.FORM_MESSAGE' | translate }}</label>
+              <textarea id="message" rows="5" formControlName="message" [class.error]="isSubmitted && contactForm.get('message')?.errors"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn" [disabled]="isSending || contactForm.invalid">
+              @if (isSending) {
+                Sending...
+              } @else {
+                {{ 'CONTACT.FORM_SUBMIT' | translate }} <i class="fas fa-paper-plane"></i>
+              }
+            </button>
+
+            @if (submitSuccess) {
+              <p class="submit-feedback success">Message sent successfully. We will contact you soon.</p>
+            }
+
+            @if (submitError) {
+              <p class="submit-feedback error">{{ submitError }}</p>
+            }
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>

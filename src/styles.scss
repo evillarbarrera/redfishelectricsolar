@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --color-primary-red: #be1622;
+  --color-primary-blue: #1d71b8;
+  --color-accent-orange: #f39200;
+  --color-accent-green: #47704c;
+  
+  --color-bg-light: #f8fafc;
+  --color-bg-dark: #0f172a;
+  --color-text-dark: #1e293b;
+  --color-text-light: #f1f5f9;
+  
+  --font-main: 'Inter', sans-serif;
+  
+  --transition-fast: 0.2s ease-in-out;
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg-light);
+  color: var(--color-text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--color-primary-red);
+  color: white;
+  box-shadow: 0 4px 14px rgba(190, 22, 34, 0.3);
+}
+
+.btn-primary:hover {
+  background-color: #9c121c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(190, 22, 34, 0.4);
+}
+
+.btn-secondary {
+  background-color: var(--color-primary-blue);
+  color: white;
+  box-shadow: 0 4px 14px rgba(29, 113, 184, 0.3);
+}
+
+.btn-secondary:hover {
+  background-color: #155a95;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(29, 113, 184, 0.4);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.page-wrap {
+  min-height: calc(100vh - 80px);
+}

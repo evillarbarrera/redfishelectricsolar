@@ -1,0 +1,81 @@
+<div class="about-page">
+	<section class="about-hero">
+		<div class="container text-center">
+			<div class="hero-badge">
+				<i class="fas fa-solar-panel"></i>
+				<span>{{ 'ABOUT.HERO_BADGE' | translate }}</span>
+			</div>
+			<h1>{{ 'ABOUT.HERO_TITLE' | translate }}</h1>
+			<p class="hero-subtitle">{{ 'ABOUT.HERO_SUBTITLE' | translate }}</p>
+		</div>
+	</section>
+
+	<section class="about-values">
+		<div class="container">
+			<div class="section-header text-center">
+				<h2>{{ 'ABOUT.VALUES.TITLE' | translate }}</h2>
+				<p>{{ 'ABOUT.VALUES.SUBTITLE' | translate }}</p>
+			</div>
+
+			<div class="values-grid">
+				<article class="value-card">
+					<div class="value-icon"><i class="fas fa-shield-alt"></i></div>
+					<h4>{{ 'ABOUT.VALUES.ITEMS.SAFETY.TITLE' | translate }}</h4>
+					<p>{{ 'ABOUT.VALUES.ITEMS.SAFETY.DESC' | translate }}</p>
+				</article>
+
+				<article class="value-card">
+					<div class="value-icon"><i class="fas fa-award"></i></div>
+					<h4>{{ 'ABOUT.VALUES.ITEMS.QUALITY.TITLE' | translate }}</h4>
+					<p>{{ 'ABOUT.VALUES.ITEMS.QUALITY.DESC' | translate }}</p>
+				</article>
+
+				<article class="value-card">
+					<div class="value-icon"><i class="fas fa-handshake"></i></div>
+					<h4>{{ 'ABOUT.VALUES.ITEMS.TRUST.TITLE' | translate }}</h4>
+					<p>{{ 'ABOUT.VALUES.ITEMS.TRUST.DESC' | translate }}</p>
+				</article>
+
+				<article class="value-card">
+					<div class="value-icon"><i class="fas fa-leaf"></i></div>
+					<h4>{{ 'ABOUT.VALUES.ITEMS.SUSTAINABILITY.TITLE' | translate }}</h4>
+					<p>{{ 'ABOUT.VALUES.ITEMS.SUSTAINABILITY.DESC' | translate }}</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="about-story">
+		<div class="container story-grid">
+			<div class="story-content">
+				<h2>{{ 'ABOUT.STORY.TITLE' | translate }}</h2>
+				<p>{{ 'ABOUT.STORY.P1' | translate }}</p>
+				<p>{{ 'ABOUT.STORY.P2' | translate }}</p>
+			</div>
+
+			<div class="story-cards">
+				<div class="info-card">
+					<div class="card-icon"><i class="fas fa-bullseye"></i></div>
+					<h3>{{ 'ABOUT.MISSION.TITLE' | translate }}</h3>
+					<p>{{ 'ABOUT.MISSION.DESC' | translate }}</p>
+				</div>
+				<div class="info-card">
+					<div class="card-icon"><i class="fas fa-eye"></i></div>
+					<h3>{{ 'ABOUT.VISION.TITLE' | translate }}</h3>
+					<p>{{ 'ABOUT.VISION.DESC' | translate }}</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="about-cta">
+		<div class="container text-center">
+			<h2>{{ 'ABOUT.CTA.TITLE' | translate }}</h2>
+			<p>{{ 'ABOUT.CTA.SUBTITLE' | translate }}</p>
+			<div class="cta-actions">
+				<a routerLink="/contact" class="btn btn-primary">{{ 'ABOUT.CTA.PRIMARY' | translate }}</a>
+				<a routerLink="/products" class="btn btn-outline-light">{{ 'ABOUT.CTA.SECONDARY' | translate }}</a>
+			</div>
+		</div>
+	</section>
+</div>

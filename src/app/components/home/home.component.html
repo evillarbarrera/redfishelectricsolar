@@ -1,0 +1,218 @@
+<!-- Dynamic Hero Slider -->
+<section class="hero-slider-section">
+  @for (slide of heroSlides; track slide.key; let i = $index) {
+    <div class="hero-slide" [class.active]="i === currentHeroSlide" [class.offgrid-slide]="slide.key === 'OFFGRID'">
+      <div class="slide-bg" [ngStyle]="{'background-image': 'url(' + slide.image + ')'}"></div>
+      
+      <div class="slide-content">
+        <div class="container">
+          <div class="content-inner">
+            <div class="hero-tag">
+              <i class="fas fa-bolt" style="margin-right: 8px;"></i>
+              <span>{{ slide.tag }}</span>
+            </div>
+            <h1>{{ 'SERVICES.WHY_ITEMS.' + slide.key + '.TITLE' | translate }}</h1>
+            <p class="hero-subtitle">{{ 'SERVICES.WHY_ITEMS.' + slide.key + '.DESC' | translate }}</p>
+            <div class="hero-actions">
+              <a routerLink="/contact" class="btn btn-primary">
+                {{ 'SERVICES.HERO_CTA' | translate }} <i class="fas fa-arrow-right btn-icon"></i>
+              </a>
+              <a routerLink="/products" class="btn btn-outline-white" style="padding: 1rem 2.5rem; border: 2px solid white; color: white; text-decoration: none; border-radius: 4px; font-weight: 600;">
+                {{ 'SERVICES.CTA_PRODUCTS' | translate }}
+              </a>
+            </div>
+
+            @if (slide.key === 'OFFGRID') {
+              <div class="offgrid-diagram" aria-label="Off-grid system flow diagram">
+                <div class="diagram-step">
+                  <i class="fas fa-solar-panel"></i>
+                  <span>{{ 'SERVICES.OFFGRID_DIAGRAM.SOLAR' | translate }}</span>
+                </div>
+                <i class="fas fa-arrow-right diagram-arrow" aria-hidden="true"></i>
+                <div class="diagram-step">
+                  <i class="fas fa-bolt"></i>
+                  <span>{{ 'SERVICES.OFFGRID_DIAGRAM.INVERTER' | translate }}</span>
+                </div>
+                <i class="fas fa-arrow-right diagram-arrow" aria-hidden="true"></i>
+                <div class="diagram-step">
+                  <i class="fas fa-battery-full"></i>
+                  <span>{{ 'SERVICES.OFFGRID_DIAGRAM.BATTERY' | translate }}</span>
+                </div>
+                <i class="fas fa-arrow-right diagram-arrow" aria-hidden="true"></i>
+                <div class="diagram-step">
+                  <i class="fas fa-home"></i>
+                  <span>{{ 'SERVICES.OFFGRID_DIAGRAM.HOME' | translate }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+  
+  <div class="slider-nav">
+    <div class="container">
+      <div class="nav-dots">
+        @for (slide of heroSlides; track slide.key; let i = $index) {
+          <button class="dot" [class.active]="i === currentHeroSlide" (click)="goToHeroSlide(i)" [attr.aria-label]="slide.key"></button>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      @for (stat of stats; track stat.key) {
+        <div class="stat-item">
+          <div class="stat-number">
+            <span class="stat-value">{{ stat.current }}</span>
+            <span class="stat-suffix">{{ stat.suffix }}</span>
+          </div>
+          <p class="stat-label">{{ 'SERVICES.STATS.' + stat.key | translate }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Circular Services Section -->
+<section class="services-circular-section">
+  <div class="container services-layout">
+    
+    <!-- Left Column: Text -->
+    <div class="services-text-content">
+      <h2 class="section-title">{{ 'SERVICES.SECTION_TITLE' | translate }}</h2>
+      <p class="section-subtitle">{{ 'SERVICES.SECTION_SUBTITLE' | translate }}</p>
+      
+      <a routerLink="/products" class="btn btn-primary" style="margin-top: 1.5rem;">
+        {{ 'SERVICES.CTA_PRODUCTS' | translate }} <i class="fas fa-arrow-right btn-icon"></i>
+      </a>
+    </div>
+
+    <!-- Right Column: Interactive Graphic -->
+    <div class="services-graphic-content">
+      <div class="solar-panel-frame">
+      <div class="interactive-services-container">
+        
+        <!-- The 6 Nodes Grid -->
+        <div class="services-nodes-grid" (mouseleave)="clearHoverState()">
+          @for (service of services; track service.key; let idx = $index) {
+            <div class="node-wrapper" 
+                 [class.active]="idx === activeServiceIndex"
+                 (mouseenter)="setActiveService(idx)">
+              
+              <div class="node-item" 
+                   [style.border-color]="idx === activeServiceIndex ? service.color : 'rgba(255,255,255,0.1)'" 
+                   [style.box-shadow]="idx === activeServiceIndex ? '0 0 20px ' + service.color + '40' : 'none'"
+                   (click)="openPopup(idx)">
+                <div class="node-icon" [style.color]="idx === activeServiceIndex ? service.color : '#fff'">
+                  <i [class]="service.icon"></i>
+                </div>
+                <span class="node-label" [style.border-color]="idx === activeServiceIndex ? service.color : 'rgba(255,255,255,0.1)'">
+                  {{ 'SERVICES.ITEMS.' + service.key + '.TITLE' | translate }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- The Detail Hub (Active Service Detail) -->
+        <div class="central-hub" [style.border-color]="services[activeServiceIndex].color">
+          <div class="hub-content">
+            <div class="hub-icon" [style.color]="services[activeServiceIndex].color">
+              <i [class]="services[activeServiceIndex].icon"></i>
+            </div>
+            <h3 class="hub-title">{{ 'SERVICES.ITEMS.' + services[activeServiceIndex].key + '.TITLE' | translate }}</h3>
+            <p class="hub-desc">{{ 'SERVICES.ITEMS.' + services[activeServiceIndex].key + '.DESC' | translate }}</p>
+            <button class="learn-more-btn" [style.background-color]="services[activeServiceIndex].color" (click)="openPopup(activeServiceIndex)">
+              {{ 'SERVICES.LEARN_MORE' | translate }}
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- Service Popup Modal -->
+  @if (isPopupOpen) {
+    <div class="service-modal-overlay" (click)="closePopup()">
+      <div class="service-modal-content" (click)="$event.stopPropagation()" [style.border-top-color]="services[selectedPopupIndex].color">
+        <button class="modal-close" (click)="closePopup()">&times;</button>
+        <div class="modal-header">
+          <div class="modal-icon" [style.background]="services[selectedPopupIndex].color"><i [class]="services[selectedPopupIndex].icon"></i></div>
+          <h2>{{ 'SERVICES.ITEMS.' + services[selectedPopupIndex].key + '.TITLE' | translate }}</h2>
+        </div>
+        <div class="modal-body">
+          <p class="modal-desc">{{ 'SERVICES.ITEMS.' + services[selectedPopupIndex].key + '.DESC' | translate }}</p>
+          
+          <h4>Key Features</h4>
+          <ul class="modal-features">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> {{ 'SERVICES.ITEMS.' + services[selectedPopupIndex].key + '.FEATURES.F1' | translate }}</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> {{ 'SERVICES.ITEMS.' + services[selectedPopupIndex].key + '.FEATURES.F2' | translate }}</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> {{ 'SERVICES.ITEMS.' + services[selectedPopupIndex].key + '.FEATURES.F3' | translate }}</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> {{ 'SERVICES.ITEMS.' + services[selectedPopupIndex].key + '.FEATURES.F4' | translate }}</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <a routerLink="/contact" [queryParams]="{service: services[selectedPopupIndex].key}" class="btn btn-primary" [style.background]="services[selectedPopupIndex].color" [style.border-color]="services[selectedPopupIndex].color">
+            {{ 'SERVICES.HERO_CTA' | translate }}
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+</section>
+
+<!-- Why Choose Section -->
+<section class="why-section">
+  <div class="container text-center">
+    <h2 class="section-title light">{{ 'SERVICES.WHY_TITLE' | translate }}</h2>
+    <p class="section-subtitle light">{{ 'SERVICES.WHY_SUBTITLE' | translate }}</p>
+
+    <div class="why-grid">
+      @for (item of whyItems; track item.key) {
+        <div class="why-card" [style.background-image]="'linear-gradient(to bottom, rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.95)), url(' + item.image + ')'">
+          <div class="why-icon">
+            @switch (item.key) {
+              @case ('CERTIFIED') {
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-red)" stroke-width="1.8"><path d="M12 15l-2 5l1.5-1l1.5 1l1.5-1l1.5 1l-2-5"/><circle cx="12" cy="9" r="6"/><polyline points="9 9 11 11 15 7"/></svg>
+              }
+              @case ('FORTRESS') {
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-blue)" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              }
+              @case ('LICENSED') {
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-green)" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              }
+              @case ('LOCAL') {
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-orange)" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              }
+            }
+          </div>
+          <h4>{{ 'SERVICES.WHY_ITEMS.' + item.key + '.TITLE' | translate }}</h4>
+          <p>{{ 'SERVICES.WHY_ITEMS.' + item.key + '.DESC' | translate }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container text-center">
+    <div class="cta-content">
+      <svg class="cta-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <h2>{{ 'SERVICES.CTA_TITLE' | translate }}</h2>
+      <p>{{ 'SERVICES.CTA_SUBTITLE' | translate }}</p>
+      <div class="cta-actions">
+        <a routerLink="/contact" class="btn btn-white btn-lg">{{ 'SERVICES.CTA_QUOTE' | translate }}</a>
+        <a routerLink="/products" class="btn btn-outline-white btn-lg">{{ 'SERVICES.CTA_PRODUCTS' | translate }}</a>
+      </div>
+    </div>
+  </div>
+</section>

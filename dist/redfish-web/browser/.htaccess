@@ -11,11 +11,30 @@
   RewriteRule ^ index.html [L]
 </IfModule>
 
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4 .m4v
+  AddType video/webm .webm
+  AddType video/ogg .ogv .ogg
+  AddType image/webp .webp
+  AddType image/svg+xml .svg .svgz
+</IfModule>
+
+<IfModule mod_deflate.c>
+  # Crucial: Never gzip media (it breaks byte-range requests / HTTP 206 and streaming in Safari & Chrome)
+  SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|ico|webp|mp4|m4v|webm|ogv|mp3|wav)$ no-gzip dont-vary
+</IfModule>
+
 <IfModule mod_headers.c>
   # Always revalidate the app shell so users get latest deployments.
   <FilesMatch "^(index\.html|.*\.html)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header set Expires "0"
+  </FilesMatch>
+
+  # Media files caching and CORS
+  <FilesMatch "\.(mp4|webm|jpg|jpeg|png|webp|svg|ico)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "max-age=2592000, public"
   </FilesMatch>
 </IfModule>

@@ -2,105 +2,308 @@
   <!-- Hero Section -->
   <section class="contact-hero">
     <div class="container text-center">
+      <div class="hero-badge">
+        <i class="fas fa-bolt"></i>
+        <span>{{ 'CONTACT.BADGE_TOP' | translate }}</span>
+      </div>
       <h1>{{ 'CONTACT.HERO_TITLE' | translate }}</h1>
       <p class="hero-subtitle">{{ 'CONTACT.HERO_SUBTITLE' | translate }}</p>
     </div>
   </section>
 
-  <!-- Contact Content -->
+  <!-- Quick Action Strip for Mobile / Tablets & Fast Contact -->
+  <section class="quick-actions-section">
+    <div class="container">
+      <div class="quick-actions-grid">
+        <!-- Call Action -->
+        <a href="tel:+13194716846" class="quick-action-card action-call" aria-label="Call RedFish Electric Solar">
+          <div class="action-icon">
+            <i class="fas fa-phone-alt"></i>
+          </div>
+          <div class="action-text">
+            <span class="action-title">{{ 'CONTACT.QUICK_CALL' | translate }}</span>
+            <span class="action-sub">{{ 'CONTACT.QUICK_CALL_SUB' | translate }}</span>
+          </div>
+          <div class="action-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </a>
+
+        <!-- WhatsApp Action -->
+        <a href="https://wa.me/13194716846?text=Hello%20RedFish%20Electric%20Solar%2C%20I%20would%20like%20more%20information%20about%20your%20solar%20and%20battery%20services." target="_blank" rel="noopener noreferrer" class="quick-action-card action-whatsapp" aria-label="Chat on WhatsApp">
+          <div class="action-icon">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <div class="action-text">
+            <span class="action-title">{{ 'CONTACT.QUICK_WHATSAPP' | translate }}</span>
+            <span class="action-sub">{{ 'CONTACT.QUICK_WHATSAPP_SUB' | translate }}</span>
+          </div>
+          <div class="action-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </a>
+
+        <!-- Directions Action -->
+        <a href="https://maps.google.com/?q=1577+North+3700+West,+Lehi,+Utah+84084" target="_blank" rel="noopener noreferrer" class="quick-action-card action-map" aria-label="Get directions to office">
+          <div class="action-icon">
+            <i class="fas fa-location-dot"></i>
+          </div>
+          <div class="action-text">
+            <span class="action-title">{{ 'CONTACT.QUICK_DIRECTIONS' | translate }}</span>
+            <span class="action-sub">{{ 'CONTACT.QUICK_DIRECTIONS_SUB' | translate }}</span>
+          </div>
+          <div class="action-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </a>
+
+        <!-- Email Action -->
+        <a href="mailto:soporte@redfishelectricsolar.com" class="quick-action-card action-email" aria-label="Send email">
+          <div class="action-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="action-text">
+            <span class="action-title">{{ 'CONTACT.QUICK_EMAIL' | translate }}</span>
+            <span class="action-sub">{{ 'CONTACT.QUICK_EMAIL_SUB' | translate }}</span>
+          </div>
+          <div class="action-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Contact Section -->
   <section class="contact-content-section">
     <div class="container">
       <div class="contact-grid">
         
-        <!-- Left: Contact Info -->
-        <div class="contact-info">
+        <!-- Contact Form (Priority on Mobile & Desktop) -->
+        <div class="contact-form-container">
+          <div class="form-header">
+            <h2>{{ 'CONTACT.FORM_TITLE' | translate }}</h2>
+            <p class="form-subtitle">{{ 'CONTACT.FORM_SUBTITLE' | translate }}</p>
+          </div>
+          
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="modern-form" novalidate>
+            <!-- Full Name -->
+            <div class="form-group" [class.has-error]="isSubmitted && contactForm.get('name')?.invalid">
+              <label for="name">
+                <i class="far fa-user"></i>
+                <span>{{ 'CONTACT.FORM_NAME' | translate }}</span>
+                <span class="required-star">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input 
+                  type="text" 
+                  id="name" 
+                  formControlName="name" 
+                  [placeholder]="'CONTACT.FORM_NAME_PLACEHOLDER' | translate"
+                  autocomplete="name"
+                  [class.error]="isSubmitted && contactForm.get('name')?.invalid"
+                >
+              </div>
+              @if (isSubmitted && contactForm.get('name')?.errors?.['required']) {
+                <span class="field-error-msg">
+                  <i class="fas fa-circle-exclamation"></i> {{ 'CONTACT.VAL_NAME_REQ' | translate }}
+                </span>
+              }
+            </div>
+
+            <div class="form-row">
+              <!-- Email Address -->
+              <div class="form-group" [class.has-error]="isSubmitted && contactForm.get('email')?.invalid">
+                <label for="email">
+                  <i class="far fa-envelope"></i>
+                  <span>{{ 'CONTACT.FORM_EMAIL' | translate }}</span>
+                  <span class="required-star">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="email" 
+                    id="email" 
+                    formControlName="email" 
+                    [placeholder]="'CONTACT.FORM_EMAIL_PLACEHOLDER' | translate"
+                    autocomplete="email"
+                    inputmode="email"
+                    [class.error]="isSubmitted && contactForm.get('email')?.invalid"
+                  >
+                </div>
+                @if (isSubmitted && contactForm.get('email')?.invalid) {
+                  <span class="field-error-msg">
+                    <i class="fas fa-circle-exclamation"></i> {{ 'CONTACT.VAL_EMAIL_REQ' | translate }}
+                  </span>
+                }
+              </div>
+
+              <!-- Phone Number -->
+              <div class="form-group" [class.has-error]="isSubmitted && contactForm.get('phone')?.invalid">
+                <label for="phone">
+                  <i class="fas fa-phone"></i>
+                  <span>{{ 'CONTACT.FORM_PHONE' | translate }}</span>
+                  <span class="required-star">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="tel" 
+                    id="phone" 
+                    formControlName="phone" 
+                    [placeholder]="'CONTACT.FORM_PHONE_PLACEHOLDER' | translate"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    [class.error]="isSubmitted && contactForm.get('phone')?.invalid"
+                  >
+                </div>
+                @if (isSubmitted && contactForm.get('phone')?.invalid) {
+                  <span class="field-error-msg">
+                    <i class="fas fa-circle-exclamation"></i> {{ 'CONTACT.VAL_PHONE_REQ' | translate }}
+                  </span>
+                }
+              </div>
+            </div>
+
+            <!-- Service Selection -->
+            <div class="form-group">
+              <label for="service">
+                <i class="fas fa-solar-panel"></i>
+                <span>{{ 'CONTACT.FORM_SERVICE' | translate }}</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="service" formControlName="service">
+                  <option value="" disabled selected>{{ 'CONTACT.FORM_SERVICE_PLACEHOLDER' | translate }}</option>
+                  <option value="Solar">{{ 'CONTACT.SERVICE_OPTS.SOLAR' | translate }}</option>
+                  <option value="Battery">{{ 'CONTACT.SERVICE_OPTS.BATTERY' | translate }}</option>
+                  <option value="DIY">{{ 'CONTACT.SERVICE_OPTS.DIY' | translate }}</option>
+                  <option value="Commercial">{{ 'CONTACT.SERVICE_OPTS.COMMERCIAL' | translate }}</option>
+                  <option value="Other">{{ 'CONTACT.SERVICE_OPTS.OTHER' | translate }}</option>
+                </select>
+                <i class="fas fa-chevron-down select-arrow"></i>
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div class="form-group" [class.has-error]="isSubmitted && contactForm.get('message')?.invalid">
+              <label for="message">
+                <i class="far fa-comment-dots"></i>
+                <span>{{ 'CONTACT.FORM_MESSAGE' | translate }}</span>
+                <span class="required-star">*</span>
+              </label>
+              <div class="input-wrapper">
+                <textarea 
+                  id="message" 
+                  rows="4" 
+                  formControlName="message" 
+                  [placeholder]="'CONTACT.FORM_MESSAGE_PLACEHOLDER' | translate"
+                  [class.error]="isSubmitted && contactForm.get('message')?.invalid"
+                ></textarea>
+              </div>
+              @if (isSubmitted && contactForm.get('message')?.invalid) {
+                <span class="field-error-msg">
+                  <i class="fas fa-circle-exclamation"></i> {{ 'CONTACT.VAL_MSG_REQ' | translate }}
+                </span>
+              }
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn" [disabled]="isSending">
+              @if (isSending) {
+                <span class="spinner-border" role="status"></span>
+                <span>{{ 'CONTACT.FORM_SENDING' | translate }}</span>
+              } @else {
+                <span>{{ 'CONTACT.FORM_SUBMIT' | translate }}</span>
+                <i class="fas fa-paper-plane"></i>
+              }
+            </button>
+
+            @if (submitSuccess) {
+              <div class="submit-feedback success">
+                <i class="fas fa-circle-check"></i>
+                <span>Message sent successfully! Redirecting...</span>
+              </div>
+            }
+
+            @if (submitError) {
+              <div class="submit-feedback error">
+                <i class="fas fa-circle-exclamation"></i>
+                <span>{{ submitError }}</span>
+              </div>
+            }
+          </form>
+        </div>
+
+        <!-- Contact Info & Trust Highlights -->
+        <div class="contact-info-column">
           <h2>{{ 'CONTACT.INFO_TITLE' | translate }}</h2>
+          
           <div class="info-card">
-            <div class="info-item">
+            <!-- Phone item (Interactive) -->
+            <a href="tel:+13194716846" class="info-item interactive" aria-label="Call phone number">
               <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
               <div class="details">
                 <span class="label">{{ 'CONTACT.PHONE' | translate }}</span>
-                <a href="tel:+13194716846" class="value">+1 (319) 471-6846</a>
+                <span class="value link-value">+1 (319) 471-6846</span>
               </div>
-            </div>
-            <div class="info-item">
+              <div class="item-link-icon"><i class="fas fa-chevron-right"></i></div>
+            </a>
+
+            <!-- Email item (Interactive) -->
+            <a href="mailto:soporte@redfishelectricsolar.com" class="info-item interactive" aria-label="Send email">
               <div class="icon-circle"><i class="fas fa-envelope"></i></div>
               <div class="details">
                 <span class="label">{{ 'CONTACT.EMAIL' | translate }}</span>
-                <a href="mailto:soporte@redfishelectricsolar.com" class="value">soporte&#64;redfishelectricsolar.com</a>
+                <span class="value link-value">soporte&#64;redfishelectricsolar.com</span>
               </div>
-            </div>
-            <div class="info-item">
+              <div class="item-link-icon"><i class="fas fa-chevron-right"></i></div>
+            </a>
+
+            <!-- Address item (Interactive Map Link) -->
+            <a href="https://maps.google.com/?q=1577+North+3700+West,+Lehi,+Utah+84084" target="_blank" rel="noopener noreferrer" class="info-item interactive" aria-label="Open location in Google Maps">
               <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
               <div class="details">
                 <span class="label">{{ 'CONTACT.ADDRESS' | translate }}</span>
                 <span class="value">1577 North 3700 West<br>Lehi, Utah 84084</span>
               </div>
-            </div>
+              <div class="item-link-icon"><i class="fas fa-external-link-alt"></i></div>
+            </a>
+
+            <!-- Business Hours item -->
             <div class="info-item">
               <div class="icon-circle"><i class="fas fa-clock"></i></div>
               <div class="details">
-                <span class="label">{{ 'CONTACT.HOURS' | translate }}</span>
+                <div class="label-row">
+                  <span class="label">{{ 'CONTACT.HOURS' | translate }}</span>
+                  <span class="status-badge">{{ 'CONTACT.OPEN_NOW' | translate }}</span>
+                </div>
                 <span class="value">{{ 'CONTACT.HOURS_DESC' | translate }}</span>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Right: Contact Form -->
-        <div class="contact-form-container">
-          <h2>{{ 'CONTACT.FORM_TITLE' | translate }}</h2>
-          
-          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="modern-form">
-            <div class="form-group">
-              <label for="name">{{ 'CONTACT.FORM_NAME' | translate }}</label>
-              <input type="text" id="name" formControlName="name" [class.error]="isSubmitted && contactForm.get('name')?.errors">
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="email">{{ 'CONTACT.FORM_EMAIL' | translate }}</label>
-                <input type="email" id="email" formControlName="email" [class.error]="isSubmitted && contactForm.get('email')?.errors">
-              </div>
-              <div class="form-group">
-                <label for="phone">{{ 'CONTACT.FORM_PHONE' | translate }}</label>
-                <input type="tel" id="phone" formControlName="phone" [class.error]="isSubmitted && contactForm.get('phone')?.errors">
+          <!-- Trust Highlights Card -->
+          <div class="trust-card">
+            <div class="trust-item">
+              <div class="trust-icon"><i class="fas fa-shield-halved"></i></div>
+              <div class="trust-info">
+                <strong>{{ 'CONTACT.TRUST_LICENSED' | translate }}</strong>
+                <span>Utah Electrical Contractor</span>
               </div>
             </div>
-
-            <div class="form-group">
-              <label for="service">{{ 'CONTACT.FORM_SERVICE' | translate }}</label>
-              <select id="service" formControlName="service">
-                <option value="" disabled selected>-- Select an option --</option>
-                <option value="Solar">{{ 'CONTACT.SERVICE_OPTS.SOLAR' | translate }}</option>
-                <option value="Battery">{{ 'CONTACT.SERVICE_OPTS.BATTERY' | translate }}</option>
-                <option value="DIY">{{ 'CONTACT.SERVICE_OPTS.DIY' | translate }}</option>
-                <option value="Commercial">{{ 'CONTACT.SERVICE_OPTS.COMMERCIAL' | translate }}</option>
-                <option value="Other">{{ 'CONTACT.SERVICE_OPTS.OTHER' | translate }}</option>
-              </select>
+            <div class="trust-item">
+              <div class="trust-icon"><i class="fas fa-bolt-lightning"></i></div>
+              <div class="trust-info">
+                <strong>{{ 'CONTACT.TRUST_RESPONSE' | translate }}</strong>
+                <span>Direct specialist consultation</span>
+              </div>
             </div>
-
-            <div class="form-group">
-              <label for="message">{{ 'CONTACT.FORM_MESSAGE' | translate }}</label>
-              <textarea id="message" rows="5" formControlName="message" [class.error]="isSubmitted && contactForm.get('message')?.errors"></textarea>
+            <div class="trust-item">
+              <div class="trust-icon"><i class="fas fa-certificate"></i></div>
+              <div class="trust-info">
+                <strong>{{ 'CONTACT.TRUST_CERTIFIED' | translate }}</strong>
+                <span>NABCEP & Fortress Power Partner</span>
+              </div>
             </div>
+          </div>
 
-            <button type="submit" class="btn btn-primary submit-btn" [disabled]="isSending || contactForm.invalid">
-              @if (isSending) {
-                Sending...
-              } @else {
-                {{ 'CONTACT.FORM_SUBMIT' | translate }} <i class="fas fa-paper-plane"></i>
-              }
-            </button>
-
-            @if (submitSuccess) {
-              <p class="submit-feedback success">Message sent successfully. We will contact you soon.</p>
-            }
-
-            @if (submitError) {
-              <p class="submit-feedback error">{{ submitError }}</p>
-            }
-          </form>
         </div>
 
       </div>

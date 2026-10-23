@@ -71,21 +71,29 @@ export class ContactComponent implements OnInit {
       };
       const body = new URLSearchParams(fields).toString();
 
-      this.http.post<{ ok: boolean; error?: string }>(this.contactApiUrl, body, {
+      console.log('🚀 [Contact Form] Iniciando envío de formulario...');
+      console.log('📍 [Contact Form] Destino API:', this.contactApiUrl);
+      console.log('📦 [Contact Form] Datos enviados:', fields);
+
+      this.http.post<{ ok: boolean; error?: string; message?: string; recipients?: string[]; to?: string }>(this.contactApiUrl, body, {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
         }
       }).subscribe({
         next: (response) => {
+          console.log('📥 [Contact Form] Respuesta recibida del servidor:', response);
+
           if (!response?.ok) {
+            console.error('❌ [Contact Form] El servidor devolvió un error:', response?.error);
             this.submitError = response?.error || 'Unable to send your message right now. Please try again.';
             this.isSending = false;
             return;
           }
 
+          console.log('✅ [Contact Form] Mensaje procesado con éxito por el servidor.');
           this.submitSuccess = true;
           // Trigger Google Ads conversion event & GA4 Lead event
-          this.analyticsService.trackAdsConversion('AW-18114871595/xfPjCOL96eccEKuC7L1D');
+          this.analyticsService.trackAdsConversion('AW-18114871595/-ojKCMnwlacdEKuC7L1D');
           this.analyticsService.trackEvent('generate_lead', { service: service || 'General Contact' });
           this.contactForm.reset();
           this.isSubmitted = false;
@@ -93,6 +101,7 @@ export class ContactComponent implements OnInit {
           this.router.navigate(['/thank-you'], { queryParams: { source: 'contact' } });
         },
         error: (err) => {
+          console.error('❌ [Contact Form] Error de conexión HTTP / API:', err);
           if (err?.status === 0 || err?.status === 404) {
             this.submitError = 'Contact API server is not running. Please start the backend server with "npm run start:api" or "npm run start:full" and try again.';
           } else {
@@ -101,6 +110,8 @@ export class ContactComponent implements OnInit {
           this.isSending = false;
         }
       });
+    } else {
+      console.warn('⚠️ [Contact Form] Formulario inválido:', this.contactForm.errors, this.contactForm.value);
     }
   }
 

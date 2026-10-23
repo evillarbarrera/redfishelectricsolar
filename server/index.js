@@ -14,7 +14,8 @@ app.use(express.urlencoded({ extended: true }));
 function buildTransporter() {
   const host = process.env.SMTP_HOST;
   const port = Number(process.env.SMTP_PORT || 587);
-  const secure = String(process.env.SMTP_SECURE || 'false') === 'true';
+  const secureEnv = String(process.env.SMTP_SECURE || '').toLowerCase();
+  const secure = secureEnv === 'true' || secureEnv === 'ssl' || secureEnv === 'smtps' || port === 465;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
 
@@ -48,7 +49,7 @@ app.post('/api/contact', async (req, res) => {
     });
   }
 
-  const mailTo = process.env.MAIL_TO || process.env.SMTP_USER;
+  const mailTo = process.env.MAIL_TO || 'lucas98roma@gmail.com, e.villarbarrera@gmail.com';
   const mailFrom = process.env.MAIL_FROM || process.env.SMTP_USER;
 
   const text = [

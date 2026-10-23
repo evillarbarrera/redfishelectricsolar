@@ -4,21 +4,24 @@
 
 .about-hero {
 	position: relative;
-	padding: 10rem 0 7rem;
+	padding: 7.5rem 1.5rem 5.5rem;
 	background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.95) 100%),
 		url('https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
 	color: #fff;
+	text-align: center;
 
 	.hero-badge {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		padding: 0.5rem 1rem;
+		padding: 0.45rem 1rem;
 		border-radius: 50px;
 		border: 1px solid rgba(255, 255, 255, 0.25);
 		background: rgba(255, 255, 255, 0.08);
 		font-weight: 600;
-		margin-bottom: 1.5rem;
+		font-size: 0.88rem;
+		margin-bottom: 1.25rem;
+		backdrop-filter: blur(4px);
 
 		i {
 			color: #f39200;
@@ -26,28 +29,31 @@
 	}
 
 	h1 {
-		font-size: clamp(2.4rem, 5vw, 4rem);
+		font-size: clamp(2rem, 5vw, 3.8rem);
 		font-weight: 800;
-		margin-bottom: 1.25rem;
+		margin-bottom: 1rem;
+		line-height: 1.15;
 	}
 
 	.hero-subtitle {
 		max-width: 760px;
 		margin: 0 auto;
-		font-size: 1.2rem;
+		font-size: clamp(0.95rem, 2.2vw, 1.2rem);
 		color: #dbe6f4;
-		line-height: 1.7;
+		line-height: 1.65;
 	}
 }
 
 .about-story {
-	margin-top: -2rem;
-	padding: 1.25rem 0 5.5rem;
+	margin-top: -2.5rem;
+	padding: 1rem 0 4.5rem;
+	position: relative;
+	z-index: 5;
 
 	.story-grid {
 		display: grid;
 		grid-template-columns: 1.2fr 1fr;
-		gap: 2.5rem;
+		gap: 2rem;
 		align-items: start;
 
 		@media (max-width: 992px) {
@@ -59,22 +65,24 @@
 	.story-cards {
 		background: #fff;
 		border: 1px solid #e2e8f0;
-		border-radius: 12px;
-		box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+		border-radius: 16px;
+		box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
 	}
 
 	.story-content {
 		padding: 2.5rem;
 
 		h2 {
-			font-size: 2rem;
+			font-size: clamp(1.5rem, 3vw, 2rem);
 			color: #0f172a;
+			margin-bottom: 1rem;
 		}
 
 		p {
 			color: #475569;
 			margin-bottom: 1.1rem;
 			line-height: 1.75;
+			font-size: 0.98rem;
 		}
 	}
 
@@ -85,43 +93,53 @@
 
 		.info-card {
 			border: 1px solid #e2e8f0;
-			border-radius: 10px;
-			padding: 1.75rem;
+			border-radius: 12px;
+			padding: 1.5rem;
 			background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+			transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+			&:active {
+				transform: scale(0.98);
+			}
 
 			.card-icon {
-				width: 46px;
-				height: 46px;
+				width: 44px;
+				height: 44px;
 				border-radius: 50%;
 				background: rgba(190, 22, 34, 0.1);
 				color: #be1622;
 				display: inline-flex;
 				align-items: center;
 				justify-content: center;
-				margin-bottom: 1rem;
+				margin-bottom: 0.85rem;
+				font-size: 1.1rem;
 			}
 
 			h3 {
-				margin-bottom: 0.75rem;
+				margin-bottom: 0.5rem;
 				color: #0f172a;
+				font-size: 1.15rem;
 			}
 
 			p {
 				margin: 0;
 				color: #64748b;
+				font-size: 0.92rem;
+				line-height: 1.6;
 			}
 		}
 	}
 }
 
 .about-values {
-	padding: 1rem 0 6.5rem;
+	padding: 1rem 0 5.5rem;
 
 	.section-header {
-		margin-bottom: 3rem;
+		margin-bottom: 2.5rem;
+		text-align: center;
 
 		h2 {
-			font-size: 2.2rem;
+			font-size: clamp(1.6rem, 3vw, 2.2rem);
 			color: #0f172a;
 			margin-bottom: 0.75rem;
 		}
@@ -130,6 +148,7 @@
 			max-width: 740px;
 			margin: 0 auto;
 			color: #64748b;
+			font-size: 1rem;
 		}
 	}
 
@@ -144,14 +163,15 @@
 
 		@media (max-width: 640px) {
 			grid-template-columns: 1fr;
+			gap: 1rem;
 		}
 	}
 
 	.value-card {
 		background: #fff;
-		border-radius: 12px;
+		border-radius: 16px;
 		border: 1px solid #e2e8f0;
-		padding: 2rem;
+		padding: 1.75rem;
 		box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
 		transition: transform 0.25s ease, box-shadow 0.25s ease;
 
@@ -160,9 +180,13 @@
 			box-shadow: 0 14px 24px rgba(15, 23, 42, 0.1);
 		}
 
+		&:active {
+			transform: scale(0.98);
+		}
+
 		.value-icon {
-			width: 52px;
-			height: 52px;
+			width: 48px;
+			height: 48px;
 			border-radius: 12px;
 			background: #e0effc;
 			color: #1d71b8;
@@ -170,20 +194,21 @@
 			align-items: center;
 			justify-content: center;
 			margin-bottom: 1rem;
-			font-size: 1.2rem;
+			font-size: 1.15rem;
 		}
 
 		h4 {
 			font-size: 1.1rem;
-			margin-bottom: 0.65rem;
+			margin-bottom: 0.5rem;
 			color: #0f172a;
+			font-weight: 700;
 		}
 
 		p {
 			margin: 0;
 			color: #64748b;
-			line-height: 1.65;
-			font-size: 0.95rem;
+			line-height: 1.6;
+			font-size: 0.92rem;
 		}
 	}
 }
@@ -191,18 +216,20 @@
 .about-cta {
 	background: linear-gradient(135deg, #be1622 0%, #1d71b8 100%);
 	color: #fff;
-	padding: 5rem 0;
+	padding: 4.5rem 0;
 	margin-top: 0.5rem;
+	text-align: center;
 
 	h2 {
-		font-size: clamp(2rem, 4vw, 2.8rem);
-		margin-bottom: 1rem;
+		font-size: clamp(1.8rem, 4vw, 2.8rem);
+		margin-bottom: 0.75rem;
 	}
 
 	p {
 		max-width: 760px;
 		margin: 0 auto 2rem;
 		color: rgba(255, 255, 255, 0.9);
+		font-size: 1.05rem;
 	}
 
 	.cta-actions {
@@ -213,14 +240,15 @@
 	}
 
 	.btn {
-		border-radius: 4px;
-		padding: 0.9rem 2rem;
+		border-radius: 50px;
+		padding: 0.85rem 2rem;
 		font-weight: 700;
 	}
 
 	.btn-outline-light {
-		border: 2px solid rgba(255, 255, 255, 0.45);
+		border: 2px solid rgba(255, 255, 255, 0.6);
 		color: #fff;
+		background: transparent;
 
 		&:hover {
 			border-color: #fff;
@@ -231,97 +259,67 @@
 
 @media (max-width: 992px) {
 	.about-hero {
-		padding: 9rem 0 6rem;
+		padding: 6.5rem 1rem 4.5rem;
 	}
 
 	.about-story {
-		margin-top: -1.25rem;
-		padding: 1rem 0 4.5rem;
+		margin-top: -1.5rem;
+		padding: 1rem 0 3.5rem;
 
 		.story-grid {
 			gap: 1.5rem;
 		}
 
 		.story-content {
-			padding: 2rem;
-		}
-
-		.story-cards {
-			padding: 1.25rem;
+			padding: 2rem 1.5rem;
 		}
 	}
 
 	.about-values {
-		padding: 0.5rem 0 5rem;
-
-		.section-header {
-			margin-bottom: 2rem;
-		}
-
-		.values-grid {
-			gap: 1rem;
-		}
-
-		.value-card {
-			padding: 1.5rem;
-		}
+		padding: 0.5rem 0 4rem;
 	}
 }
 
 @media (max-width: 768px) {
 	.about-hero {
-		padding: 8rem 0 5rem;
+		padding: 5.5rem 1rem 4rem;
 
-		h1 {
-			font-size: 2.2rem;
-		}
-
-		.hero-subtitle {
-			font-size: 1rem;
-			line-height: 1.6;
-		}
-	}
-
-	.about-values {
-		.section-header h2 {
-			font-size: 1.9rem;
+		.hero-badge {
+			font-size: 0.8rem;
 		}
 	}
 
 	.about-story {
 		.story-content,
 		.story-cards {
-			border-radius: 10px;
+			border-radius: 14px;
 		}
 
 		.story-content {
-			padding: 1.5rem;
+			padding: 1.5rem 1.25rem;
 		}
 
 		.story-cards {
-			padding: 1rem;
+			padding: 1.25rem 1rem;
 
 			.info-card {
-				padding: 1.25rem;
+				padding: 1.25rem 1rem;
 			}
 		}
 	}
 
 	.about-cta {
-		padding: 4rem 0;
+		padding: 3.5rem 0;
 
-		.btn {
-			width: 100%;
+		.cta-actions {
+			flex-direction: column;
+			gap: 0.75rem;
+
+			.btn {
+				width: 100%;
+				justify-content: center;
+			}
 		}
 	}
 }
 
-@media (max-width: 480px) {
-	.about-hero .hero-badge {
-		font-size: 0.8rem;
-	}
-
-	.about-values .value-card {
-		padding: 1.25rem;
-	}
-}

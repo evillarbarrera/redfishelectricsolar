@@ -25,8 +25,8 @@ export class ThankYouComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.source = (this.route.snapshot.queryParamMap.get('source') as 'contact' | 'quote') ?? 'contact';
 
-    // Fire conversion on page load (Google Ads)
-    this.analyticsService.trackAdsConversion('AW-18114871595/xfPjCOL96eccEKuC7L1D');
+    // Fire conversion only in the contact component on successful submit to prevent double counting
+    // this.analyticsService.trackAdsConversion('AW-18114871595/xfPjCOL96eccEKuC7L1D');
 
     // Auto-redirect countdown
     this.timer = setInterval(() => {

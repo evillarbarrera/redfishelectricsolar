@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ElementRef, HostListener } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -11,6 +11,11 @@ import { CommonModule } from '@angular/common';
   styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
+
+  // Video Intro Modal
+  isVideoModalOpen = false;
+  @ViewChild('introVideo') introVideoRef?: ElementRef<HTMLVideoElement>;
+  private videoInitTimer: any;
 
   // New Hero Slider Data (Why Choose RedFish)
   currentHeroSlide = 0;
@@ -77,6 +82,54 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     this.initServices();
     this.startHeroSlider();
     this.startServiceRotation();
+    this.checkInitialVideoPrompt();
+  }
+
+  checkInitialVideoPrompt() {
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      const videoPromptSeen = sessionStorage.getItem('redfish_intro_video_seen');
+      if (!videoPromptSeen) {
+        this.videoInitTimer = setTimeout(() => {
+          this.openVideoModal(true);
+        }, 800);
+      }
+    }
+  }
+
+  openVideoModal(autoOpened = false) {
+    this.isVideoModalOpen = true;
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      sessionStorage.setItem('redfish_intro_video_seen', 'true');
+    }
+    setTimeout(() => {
+      if (this.introVideoRef?.nativeElement) {
+        const video = this.introVideoRef.nativeElement;
+        video.load();
+        if (!autoOpened) {
+          video.currentTime = 0;
+          video.play().catch(() => {
+            // Browser autoplay restrictions handled gracefully
+          });
+        }
+      }
+    }, 100);
+  }
+
+  closeVideoModal() {
+    this.isVideoModalOpen = false;
+    if (this.introVideoRef?.nativeElement) {
+      this.introVideoRef.nativeElement.pause();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  handleEscapeKey() {
+    if (this.isVideoModalOpen) {
+      this.closeVideoModal();
+    }
+    if (this.isPopupOpen) {
+      this.closePopup();
+    }
   }
 
   initServices() {
@@ -118,6 +171,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngOnDestroy() {
+    if (this.videoInitTimer) clearTimeout(this.videoInitTimer);
     if (this.heroInterval) clearInterval(this.heroInterval);
     if (this.serviceRotationInterval) clearInterval(this.serviceRotationInterval);
     if (this.observer) this.observer.disconnect();

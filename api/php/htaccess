@@ -1,0 +1,7 @@
+DirectoryIndex contact.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^contact/?$ contact.php [L,QSA]
+    RewriteRule ^$ contact.php [L]
+</IfModule>

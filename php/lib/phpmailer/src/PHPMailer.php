@@ -161,7 +161,6 @@ class PHPMailer
             $headers[] = 'Subject: ' . $this->encodeHeader($this->Subject);
             $headers[] = 'Date: ' . gmdate('D, d M Y H:i:s O');
             $headers[] = 'Message-ID: ' . $this->buildMessageId();
-            $headers[] = 'X-Mailer: PHPMailer-Shim/2.0';
 
             $body = $this->Body !== '' ? $this->Body : $this->AltBody;
             $message = implode("\r\n", $headers) . "\r\n\r\n" . $this->normalizeBody($body);
@@ -227,7 +226,8 @@ class PHPMailer
 
     private function normalizeBody(string $body): string
     {
-        return str_replace(["\r\n", "\r"], "\n", $body);
+        $body = str_replace(["\r\n", "\r"], "\n", $body);
+        return str_replace("\n", "\r\n", $body);
     }
 
     private function buildMessageId(): string

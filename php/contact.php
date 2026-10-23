@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-use PHPMailer\PHPMailer\Exception;
-use PHPMailer\PHPMailer\PHPMailer;
-
 function loadEnv(string $path): void
 {
     if (!file_exists($path)) {
@@ -42,54 +39,7 @@ function env(string $key, string $default = ''): string
 }
 
 loadEnv(__DIR__ . '/.env');
-
-function requirePhpMailer(): void
-{
-    $candidates = [
-        __DIR__ . '/vendor/autoload.php',
-        __DIR__ . '/lib/phpmailer/src/Exception.php',
-        __DIR__ . '/lib/phpmailer/src/PHPMailer.php',
-        __DIR__ . '/lib/phpmailer/src/SMTP.php',
-        __DIR__ . '/lib/PHPMailer/src/Exception.php',
-        __DIR__ . '/lib/PHPMailer/src/PHPMailer.php',
-        __DIR__ . '/lib/PHPMailer/src/SMTP.php',
-    ];
-
-    if (file_exists($candidates[0])) {
-        require $candidates[0];
-        return;
-    }
-
-    if (
-        file_exists($candidates[1]) &&
-        file_exists($candidates[2]) &&
-        file_exists($candidates[3])
-    ) {
-        require $candidates[1];
-        require $candidates[2];
-        require $candidates[3];
-        return;
-    }
-
-    if (
-        file_exists($candidates[4]) &&
-        file_exists($candidates[5]) &&
-        file_exists($candidates[6])
-    ) {
-        require $candidates[4];
-        require $candidates[5];
-        require $candidates[6];
-        return;
-    }
-
-    http_response_code(500);
-    header('Content-Type: application/json');
-    echo json_encode([
-        'ok' => false,
-        'error' => 'PHPMailer source files are missing. Copy PHPMailer src files into php/lib/phpmailer/src/ or php/lib/PHPMailer/src/.'
-    ]);
-    exit;
-}
+loadEnv(__DIR__ . '/env');
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['health']) && $_GET['health'] === '1') {
     header('Content-Type: application/json');
@@ -105,8 +55,6 @@ if (!in_array($requestMethod, ['POST', 'GET'], true)) {
     echo json_encode(['ok' => false, 'error' => 'Method not allowed']);
     exit;
 }
-
-requirePhpMailer();
 
 $raw = file_get_contents('php://input');
 $contentType = strtolower((string) ($_SERVER['CONTENT_TYPE'] ?? ''));
@@ -168,91 +116,43 @@ if ($name === '' || $email === '' || $phone === '' || $message === '' || !filter
     exit;
 }
 
-$host = env('SMTP_HOST');
-$user = env('SMTP_USER');
-$pass = env('SMTP_PASS');
-$toEmail = env('MAIL_TO_EMAIL', $user);
-$fromEmail = env('MAIL_FROM_EMAIL', $user);
+$toEmails = env('MAIL_TO_EMAIL', 'lucas98roma@gmail.com, e.villarbarrera@gmail.com');
+$fromEmail = env('MAIL_FROM_EMAIL', 'soporte@redfishelectricsolar.com');
 $fromName = env('MAIL_FROM_NAME', 'RedFish Electric Solar');
-$port = (int) env('SMTP_PORT', '465');
-$secure = strtolower(env('SMTP_SECURE', 'ssl'));
 
-if ($host === '' || $user === '' || $pass === '') {
+$subject = sprintf('New Contact Request - %s', $name);
+
+$body = "New Contact Request\n\n" .
+    "Name: {$name}\n" .
+    "Email: {$email}\n" .
+    "Phone: {$phone}\n" .
+    "Service: " . ($service !== '' ? $service : 'N/A') . "\n\n" .
+    "Message:\n{$message}\n";
+
+$headers = [];
+$headers[] = 'MIME-Version: 1.0';
+$headers[] = 'From: ' . $fromName . ' <' . $fromEmail . '>';
+$headers[] = 'Reply-To: ' . $email;
+$headers[] = 'Content-Type: text/plain; charset=UTF-8';
+$headers[] = 'X-Mailer: PHP/' . phpversion();
+
+$sent = @mail($toEmails, $subject, $body, implode("\r\n", $headers));
+
+if (!$sent) {
     http_response_code(500);
     header('Content-Type: application/json');
-    echo json_encode(['ok' => false, 'error' => 'SMTP configuration is incomplete']);
+    echo json_encode(['ok' => false, 'error' => 'mail() failed to send']);
     exit;
 }
 
-$mail = new PHPMailer(true);
+$recipientList = array_values(array_filter(
+    array_map('trim', preg_split('/[,;\s]+/', $toEmails)),
+    fn($r) => $r !== '' && filter_var($r, FILTER_VALIDATE_EMAIL)
+));
 
-try {
-    $mail->isSMTP();
-    $mail->Host = $host;
-    $mail->SMTPAuth = true;
-    $mail->Username = $user;
-    $mail->Password = $pass;
-
-    if ($secure === 'ssl' || $secure === 'smtps' || $port === 465) {
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-    } else {
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-    }
-
-    $mail->Port = $port;
-    $mail->CharSet = 'UTF-8';
-
-    if ($fromEmail === '' || $fromEmail !== $user) {
-        $fromEmail = $user;
-    }
-
-    $mail->setFrom($fromEmail, $fromName);
-    $mail->Sender = $fromEmail;
-    $mail->addAddress($toEmail);
-    $mail->addReplyTo($email, $name);
-
-    $subject = sprintf('New Contact Request - %s', $name);
-    $textBody = sprintf(
-        "Name: %s\nEmail: %s\nPhone: %s\nService: %s\n\nMessage:\n%s",
-        $name,
-        $email,
-        $phone,
-        $service !== '' ? $service : 'N/A',
-        $message
-    );
-
-    $htmlBody = sprintf(
-        '<h2>New Contact Request</h2>' .
-        '<p><strong>Name:</strong> %s</p>' .
-        '<p><strong>Email:</strong> %s</p>' .
-        '<p><strong>Phone:</strong> %s</p>' .
-        '<p><strong>Service:</strong> %s</p>' .
-        '<p><strong>Message:</strong><br>%s</p>',
-        htmlspecialchars($name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
-        htmlspecialchars($email, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
-        htmlspecialchars($phone, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
-        htmlspecialchars($service !== '' ? $service : 'N/A', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
-        nl2br(htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'))
-    );
-
-    $mail->isHTML(true);
-    $mail->Subject = $subject;
-    $mail->Body = $htmlBody;
-    $mail->AltBody = $textBody;
-
-    $sent = $mail->send();
-
-    if (!$sent) {
-        http_response_code(500);
-        header('Content-Type: application/json');
-        echo json_encode(['ok' => false, 'error' => $mail->ErrorInfo !== '' ? $mail->ErrorInfo : 'SMTP send failed']);
-        exit;
-    }
-
-    header('Content-Type: application/json');
-    echo json_encode(['ok' => true]);
-} catch (Exception $e) {
-    http_response_code(500);
-    header('Content-Type: application/json');
-    echo json_encode(['ok' => false, 'error' => $mail->ErrorInfo ?: $e->getMessage()]);
-}
+header('Content-Type: application/json');
+echo json_encode([
+    'ok' => true,
+    'message' => 'Email sent successfully',
+    'recipients' => $recipientList
+]);

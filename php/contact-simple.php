@@ -15,16 +15,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-if (empty($_POST)) {
-    $rawInput = file_get_contents('php://input');
-    if (!empty($rawInput)) {
-        $jsonInput = json_decode($rawInput, true);
-        if (is_array($jsonInput)) {
-            $_POST = $jsonInput;
-        }
-    }
-}
-
 $name = trim((string)($_POST['name'] ?? ''));
 $email = trim((string)($_POST['email'] ?? ''));
 $phone = trim((string)($_POST['phone'] ?? ''));
@@ -43,7 +33,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-$to = 'lucas98roma@gmail.com';
+$to = 'lucas98roma@gmail.com, e.villarbarrera@gmail.com';
 $subject = 'Nuevo contacto web - ' . $name;
 $body = "Name: {$name}\n" .
     "Email: {$email}\n" .

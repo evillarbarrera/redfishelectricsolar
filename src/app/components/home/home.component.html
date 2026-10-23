@@ -17,9 +17,13 @@
               <a routerLink="/contact" class="btn btn-primary">
                 {{ 'SERVICES.HERO_CTA' | translate }} <i class="fas fa-arrow-right btn-icon"></i>
               </a>
-              <a routerLink="/products" class="btn btn-outline-white" style="padding: 1rem 2.5rem; border: 2px solid white; color: white; text-decoration: none; border-radius: 4px; font-weight: 600;">
+              <a routerLink="/products" class="btn btn-outline-white">
                 {{ 'SERVICES.CTA_PRODUCTS' | translate }}
               </a>
+              <button type="button" class="btn btn-hero-video" (click)="openVideoModal(false)" [attr.aria-label]="'HOME.INTRO_VIDEO.WATCH_HERO_BTN' | translate">
+                <i class="fas fa-play-circle"></i>
+                <span>{{ 'HOME.INTRO_VIDEO.WATCH_HERO_BTN' | translate }}</span>
+              </button>
             </div>
 
             @if (slide.key === 'OFFGRID') {
@@ -216,3 +220,53 @@
     </div>
   </div>
 </section>
+
+<!-- Intro / Session Presentation Video Modal -->
+@if (isVideoModalOpen) {
+  <div class="video-modal-overlay open" (click)="closeVideoModal()" role="dialog" aria-modal="true" aria-labelledby="introVideoTitle">
+    <div class="video-modal-dialog" (click)="$event.stopPropagation()">
+      <button class="video-close-btn" (click)="closeVideoModal()" [attr.aria-label]="'HOME.INTRO_VIDEO.CLOSE' | translate">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="video-modal-header">
+        <div class="video-pill-badge">
+          <i class="fas fa-play-circle"></i>
+          <span>{{ 'HOME.INTRO_VIDEO.BADGE' | translate }}</span>
+        </div>
+        <h2 id="introVideoTitle" class="video-modal-title">{{ 'HOME.INTRO_VIDEO.TITLE' | translate }}</h2>
+        <p class="video-modal-desc">{{ 'HOME.INTRO_VIDEO.SUBTITLE' | translate }}</p>
+      </div>
+
+      <div class="video-player-container">
+        <video
+          #introVideo
+          class="video-player-element"
+          controls
+          playsinline
+          preload="auto"
+          src="assets/video/red.mp4"
+          poster="assets/images/home/offgrid-house-hero.jpg"
+        >
+          <source src="assets/video/red.mp4" type="video/mp4">
+          <source src="/assets/video/red.mp4" type="video/mp4">
+          <source src="assets/movie/red.mp4" type="video/mp4">
+          <source src="/assets/movie/red.mp4" type="video/mp4">
+          {{ 'HOME.INTRO_VIDEO.UNSUPPORTED' | translate }}
+        </video>
+      </div>
+
+      <div class="video-modal-actions">
+        <button type="button" class="btn btn-skip-video" (click)="closeVideoModal()">
+          <span>{{ 'HOME.INTRO_VIDEO.SKIP_BTN' | translate }}</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+        <a routerLink="/contact" class="btn btn-primary btn-video-cta" (click)="closeVideoModal()">
+          <span>{{ 'HOME.INTRO_VIDEO.CONTACT_US' | translate }}</span>
+          <i class="fas fa-bolt"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+}
+
